@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior → Senior Dev Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;
+  --border:#2a2a38;--border2:#3a3a4a;
+  --text:#e8e8f0;--text2:#9090a8;--text3:#5a5a72;
+  --accent:#6c63ff;--green:#3ecf8e;--amber:#f59e0b;
+  --blue:#38bdf8;--purple:#a78bfa;--red:#f87171;--teal:#2dd4bf;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;display:flex}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* SIDEBAR */
+#sidebar{width:252px;min-width:252px;height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.sb-logo{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
+.sb-logo h1{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;line-height:1.3}
+.sb-logo h1 span{color:var(--accent)}
+.sb-logo p{font-size:10.5px;color:var(--text3);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.sb-nav{padding:10px 0;flex:1}
+.grp{font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--text3);padding:14px 18px 5px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;border-left:2px solid transparent;font-size:13px;color:var(--text2);transition:all .12s;user-select:none}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.on{border-left-color:var(--accent);background:rgba(108,99,255,.09);color:var(--text)}
+.ni-ic{width:21px;height:21px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;font-family:'Syne',sans-serif}
+.ns{padding:4px 18px 4px 48px;font-size:12px;color:var(--text3);cursor:pointer;transition:color .12s;display:flex;align-items:center;gap:5px}
+.ns::before{content:'›';font-size:14px}
+.ns:hover{color:var(--text)}
+.ns.on{color:var(--accent)}
+.sb-foot{padding:14px 18px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+
+/* MAIN */
+#main{flex:1;height:100vh;overflow-y:auto}
+.pg{display:none;padding:44px 52px;max-width:880px}
+.pg.on{display:block;animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPOGRAPHY */
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.pg-title{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
+.pg-title .hl{color:var(--accent)}
+.pg-intro{font-size:15.5px;color:var(--text2);line-height:1.75;max-width:660px;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+.sec-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.sec-desc{color:var(--text2);font-size:14px;margin-bottom:18px;line-height:1.7}
+.sec{margin-bottom:44px}
+hr.div{border:none;border-top:1px solid var(--border);margin:36px 0}
+
+/* CODE */
+.cb{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:14px 0}
+.cb-head{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+.cb-fn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2)}
+.cb-lg{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text3);background:var(--border);padding:2px 6px;border-radius:3px}
+pre{padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8}
+.ck{color:var(--accent)}.cs{color:var(--green)}.cf{color:var(--blue)}.cm{color:#5c6370}.cn{color:var(--amber)}.cp{color:var(--purple)}
+.cg{color:var(--green)}.cr{color:var(--red)}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:18px 22px;margin-bottom:12px;transition:border-color .15s}
+.card:hover{border-color:var(--border2)}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.cb2{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* CALLOUT */
+.callout{border-radius:9px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;align-items:flex-start}
+.c-ico{font-size:17px;flex-shrink:0;margin-top:1px}
+.c-bod{font-size:13px;line-height:1.7}
+.callout.info{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2)}
+.callout.warn{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)}
+.callout.danger{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2)}
+.callout.success{background:rgba(62,207,142,.07);border:1px solid rgba(62,207,142,.2)}
+
+/* TABS — simple, robust */
+.tabs-wrap{margin:16px 0}
+.tab-bar{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto;gap:0}
+.tb{padding:9px 16px;font-size:12.5px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .12s}
+.tb:hover{color:var(--text)}
+.tb.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tp{display:none}
+.tp.on{display:block;animation:fi .18s ease}
+
+/* STEPPER */
+.step-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sb2{padding:5px 13px;border-radius:5px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .12s}
+.sb2:hover{border-color:var(--border2);color:var(--text)}
+.sb2.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:20px 24px}
+.s-lbl{font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--text3);margin-bottom:7px}
+.s-ttl{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:9px}
+.s-dsc{font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:12px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0}
+.tbl th{text-align:left;padding:9px 12px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/* BADGE */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace}
+
+/* PIPELINE */
+.pipe{display:flex;flex-direction:column}
+.ps{display:flex;gap:14px;position:relative;padding-bottom:22px}
+.ps:last-child{padding-bottom:0}
+.ps:not(:last-child)::after{content:'';position:absolute;left:19px;top:42px;bottom:0;width:1px;background:var(--border)}
+.pd{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;flex-shrink:0;z-index:1}
+.pb{flex:1;padding-top:5px}
+.ptt{font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:3px}
+.pdd{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:18px 0}
+.fn2{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 14px;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.fa{padding:0 9px;color:var(--text3);font-size:15px}
+
+/* CHECKLIST */
+.cl{list-style:none;margin:12px 0}
+.cl li{display:flex;align-items:flex-start;gap:9px;padding:6px 0;font-size:13px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,.04)}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'→';color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px;flex-shrink:0}
+
+/* COLOR HELPERS */
+.ba{background:rgba(108,99,255,.14);color:var(--accent)}
+.bg{background:rgba(62,207,142,.12);color:var(--green)}
+.br{background:rgba(248,113,113,.12);color:var(--red)}
+.bam{background:rgba(245,158,11,.12);color:var(--amber)}
+.bb{background:rgba(56,189,248,.12);color:var(--blue)}
+.bp{background:rgba(167,139,250,.12);color:var(--purple)}
+.bt{background:rgba(45,212,191,.12);color:var(--teal)}
+.ta{color:var(--accent)}.tg{color:var(--green)}.tr{color:var(--red)}
+.tam{color:var(--amber)}.tb2{color:var(--blue)}.tp2{color:var(--purple)}.tt{color:var(--teal)}
+
+/* HOME hero */
+.hero-title{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:18px}
+.hero-title em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:16px;color:var(--text2);max-width:540px;line-height:1.75;margin-bottom:38px}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin-top:28px}
+.lc{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:18px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.lc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.lc:hover{border-color:var(--border2);transform:translateY(-2px)}
+.lc-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;font-family:'JetBrains Mono',monospace}
+.lc-ttl{font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:5px}
+.lc-dsc{font-size:12px;color:var(--text3);line-height:1.6}
+
+@media(max-width:700px){
+  #sidebar{display:none}
+  .pg{padding:28px 20px}
+  .hero-title{font-size:32px}
+  .g2,.g3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <h1>Junior → <span>Senior</span><br>Dev Guide</h1>
+    <p>// react · node · supabase · render</p>
+  </div>
+  <div class="sb-nav">
+    <div class="grp">Start here</div>
+    <div class="ni on" data-page="home"><div class="ni-ic ba">⌂</div>Overview</div>
+
+    <div class="grp">The 5 Layers</div>
+    <div class="ni" data-page="l1"><div class="ni-ic bb">L1</div>Mental Model</div>
+    <div class="ni" data-page="l2"><div class="ni-ic bt">L2</div>System Design</div>
+    <div class="ni" data-page="l3"><div class="ni-ic bp">L3</div>Architecture</div>
+    <div class="ni" data-page="l4"><div class="ni-ic bam">L4</div>Low-Level Code</div>
+    <div class="ni" data-page="l5"><div class="ni-ic bg">L5</div>Production</div>
+
+    <div class="grp">Architecture</div>
+    <div class="ni" data-page="fe"><div class="ni-ic ba">FE</div>Frontend</div>
+    <div class="ns" data-page="fe" data-tab="fe-tabs" data-panel="fe-server">Server State (TanStack)</div>
+    <div class="ns" data-page="fe" data-tab="fe-tabs" data-panel="fe-client">Client State (Zustand)</div>
+    <div class="ni" data-page="be"><div class="ni-ic br">BE</div>Backend</div>
+
+    <div class="grp">Template</div>
+    <div class="ni" data-page="howto"><div class="ni-ic bg">HT</div>How To Guide</div>
+    <div class="ns" data-page="howto" data-tab="ht-tabs" data-panel="ht-resource">Add a Resource</div>
+    <div class="ns" data-page="howto" data-tab="ht-tabs" data-panel="ht-apivshook">API vs Hooks</div>
+    <div class="ns" data-page="howto" data-tab="ht-tabs" data-panel="ht-zustand">Zustand & Auth</div>
+  </div>
+  <div class="sb-foot">v1.0 · 2026 - Seig</div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ═══════ HOME ═══════ -->
+<div class="pg on" id="pg-home">
+  <div style="padding-top:4px">
+    <div class="eyebrow">// your roadmap to production</div>
+    <h1 class="hero-title">Ship apps.<br>Like a <em>senior.</em></h1>
+    <p class="hero-sub">Everything from how a request travels through your stack to deploying on Render — with real code for React, Node.js, Supabase, and Render.</p>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)">Click any card to start →</div>
+    <div class="lc-grid">
+      <div class="lc" data-page="l1" style="--tc:var(--blue)"><div class="lc::before" style="background:var(--blue)"></div><div class="lc-num tb2">Layer 01</div><div class="lc-ttl">Mental Model</div><div class="lc-dsc">How a request travels browser → server → DB → back.</div></div>
+      <div class="lc" data-page="l2"><div class="lc-num tt">Layer 02</div><div class="lc-ttl">System Design</div><div class="lc-dsc">Environments, services, CORS, env vars, the big picture.</div></div>
+      <div class="lc" data-page="l3"><div class="lc-num tp2">Layer 03</div><div class="lc-ttl">Architecture</div><div class="lc-dsc">Folder structure, separation of concerns, REST API design.</div></div>
+      <div class="lc" data-page="l4"><div class="lc-num tam">Layer 04</div><div class="lc-ttl">Low-Level Code</div><div class="lc-dsc">Async patterns, error handling, DB queries, security.</div></div>
+      <div class="lc" data-page="l5"><div class="lc-num tg">Layer 05</div><div class="lc-ttl">Production</div><div class="lc-dsc">CI/CD, logging, monitoring, launch checklist.</div></div>
+      <div class="lc" data-page="fe"><div class="lc-num ta">Frontend</div><div class="lc-ttl">React Architecture</div><div class="lc-dsc">TanStack Query, Zustand, hooks, mutations, folder structure.</div></div>
+      <div class="lc" data-page="be"><div class="lc-num tr">Backend</div><div class="lc-ttl">Node.js Architecture</div><div class="lc-dsc">Routes → controllers → services → DB. Middleware patterns.</div></div>
+      <div class="lc" data-page="howto"><div class="lc-num tg">Template</div><div class="lc-ttl">How To Guide</div><div class="lc-dsc">Add a resource, API vs hooks, Zustand &amp; auth — using the starter template.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LAYER 1 ═══════ -->
+<div class="pg" id="pg-l1">
+  <div class="eyebrow">// layer 01</div>
+  <h1 class="pg-title">The <span class="hl">Mental Model</span></h1>
+  <p class="pg-intro">Every web app does one thing: receives a request and sends back a response. Master this pipeline and every bug becomes locatable.</p>
+
+  <div class="sec">
+    <div class="sec-title">The complete request journey</div>
+    <div class="sec-desc">User clicks a button. Here is everything that happens before they see a result.</div>
+    <div class="pipe">
+      <div class="ps">
+        <div class="pd bb tb2">1</div>
+        <div class="pb">
+          <div class="ptt tb2">Browser — React constructs an HTTP request</div>
+          <div class="pdd">User clicks → <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--purple)">fetch()</code> fires → constructs a text message with: method (GET/POST/PUT/DELETE), URL, headers (auth token, content-type), and optionally a body (POST/PUT only).</div>
+          <div class="cb"><div class="cb-head"><span class="cb-fn">Component.jsx</span><span class="cb-lg">js</span></div><pre><span class="cm">// fetch() sends a structured text message over the network</span>
+<span class="ck">const</span> response = <span class="ck">await</span> <span class="cf">fetch</span>(<span class="cs">'https://api.yourapp.com/api/users'</span>, {
+  method: <span class="cs">'GET'</span>,
+  headers: {
+    <span class="cs">'Authorization'</span>: <span class="cs">`Bearer <span class="ck">${</span>token<span class="ck">}</span>`</span>,
+    <span class="cs">'Content-Type'</span>: <span class="cs">'application/json'</span>
+  }
+});
+<span class="ck">const</span> data = <span class="ck">await</span> response.<span class="cf">json</span>(); <span class="cm">// parses JSON text → JS object</span>
+<span class="cf">setUsers</span>(data);</pre></div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="pd bt tt">2</div>
+        <div class="pb">
+          <div class="ptt tt">DNS + Network — domain resolves to an IP address</div>
+          <div class="pdd">Browser asks DNS: "what IP is api.yourapp.com?" Gets back e.g. 18.45.231.12. Then: TCP handshake → TLS handshake (encryption negotiation) → HTTP request is finally sent. Takes milliseconds, but is real work every time.</div>
+          <div class="callout warn"><span class="c-ico">⚡</span><div class="c-bod"><strong>Always use HTTPS.</strong> The TLS handshake encrypts all data in transit. Without it, auth tokens and passwords are readable by anyone on the network between you and the server.</div></div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="pd bp tp2">3</div>
+        <div class="pb">
+          <div class="ptt tp2">Server — Express middleware pipeline runs in order</div>
+          <div class="pdd">Your Node.js server receives the request. Express runs every middleware in sequence. Each either calls <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green)">next()</code> to continue or sends a response to stop the chain.</div>
+          <div class="cb"><div class="cb-head"><span class="cb-fn">server.js</span><span class="cb-lg">js</span></div><pre><span class="cm">// Middleware runs on EVERY request, in this order:</span>
+app.<span class="cf">use</span>(express.<span class="cf">json</span>());    <span class="cm">// 1. parse body text → JS object</span>
+app.<span class="cf">use</span>(<span class="cf">cors</span>(options));      <span class="cm">// 2. allow cross-origin requests</span>
+app.<span class="cf">use</span>(authMiddleware);     <span class="cm">// 3. verify JWT → attach req.user</span>
+
+<span class="cm">// Route handler — only runs if ALL middleware called next()</span>
+app.<span class="cf">get</span>(<span class="cs">'/api/users'</span>, <span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> users = <span class="ck">await</span> <span class="cf">getUsers</span>();
+  res.<span class="cf">status</span>(<span class="cn">200</span>).<span class="cf">json</span>({ users });
+});</pre></div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="pd bam tam">4</div>
+        <div class="pb">
+          <div class="ptt tam">Database — Supabase SDK runs a SQL query</div>
+          <div class="pdd">Your server calls Supabase. The SDK translates your JS into SQL, PostgreSQL executes it, and rows come back as JSON. No magic — it's always SQL underneath.</div>
+          <div class="cb"><div class="cb-head"><span class="cb-fn">users.queries.js</span><span class="cb-lg">js</span></div><pre><span class="cm">// What you write (JS SDK):</span>
+<span class="ck">const</span> { data } = <span class="ck">await</span> supabase
+  .<span class="cf">from</span>(<span class="cs">'users'</span>)
+  .<span class="cf">select</span>(<span class="cs">'id, name, email'</span>)
+  .<span class="cf">eq</span>(<span class="cs">'active'</span>, <span class="ck">true</span>)
+  .<span class="cf">limit</span>(<span class="cn">20</span>);
+
+<span class="cm">// What Supabase executes in PostgreSQL:</span>
+<span class="cm">-- SELECT id, name, email FROM users WHERE active = true LIMIT 20</span></pre></div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="pd bg tg">5</div>
+        <div class="pb">
+          <div class="ptt tg">Response — JSON travels back up the chain</div>
+          <div class="pdd">Server sends JSON text over HTTPS. React's <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green)">.json()</code> parses it back to a JS object. Component re-renders with new data. The round trip is complete.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">HTTP status codes — the diagnostic language</div>
+    <div class="sec-desc">4xx = client's fault. 5xx = server's fault. This tells you which layer to debug instantly.</div>
+    <table class="tbl">
+      <tr><th>Code</th><th>Meaning</th><th>Origin</th><th>Where to debug</th></tr>
+      <tr><td><span class="badge bg">200</span></td><td>OK</td><td>Route handler</td><td>—</td></tr>
+      <tr><td><span class="badge bg">201</span></td><td>Created (POST succeeded)</td><td>Route handler</td><td>—</td></tr>
+      <tr><td><span class="badge bam">400</span></td><td>Bad Request — malformed data</td><td>Validation middleware</td><td>Check request body shape</td></tr>
+      <tr><td><span class="badge bam">401</span></td><td>Unauthorized — no/invalid token</td><td>Auth middleware</td><td>Check token is being sent correctly</td></tr>
+      <tr><td><span class="badge bam">403</span></td><td>Forbidden — valid token, no permission</td><td>Authorization logic</td><td>Check user role or ownership check</td></tr>
+      <tr><td><span class="badge bam">404</span></td><td>Not Found — route doesn't exist</td><td>Express (no route matched)</td><td>Check URL spelling + HTTP method</td></tr>
+      <tr><td><span class="badge br">500</span></td><td>Server Error — your code crashed</td><td>Unhandled error</td><td>Check server logs immediately</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════ LAYER 2 ═══════ -->
+<div class="pg" id="pg-l2">
+  <div class="eyebrow">// layer 02</div>
+  <h1 class="pg-title"><span class="hl">System Design</span></h1>
+  <p class="pg-intro">Senior devs design for three environments simultaneously. Junior devs only think about their laptop. Same code runs everywhere — what changes is configuration.</p>
+
+  <div class="sec">
+    <div class="sec-title">Three environments — never mix them</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--text3)">
+        <div class="ct">🖥 Local</div>
+        <div class="cb2"><ul class="cl"><li>Vite dev server :5173</li><li>Node.js :3001</li><li>Supabase dev project</li><li>.env.local — never commit</li></ul><div class="badge bb" style="margin-top:8px">Break things freely</div></div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--blue)">
+        <div class="ct">🔬 Staging</div>
+        <div class="cb2"><ul class="cl"><li>Vite build on Render</li><li>Node.js on Render</li><li>Supabase staging project</li><li>Render env vars</li></ul><div class="badge bb" style="margin-top:8px">Mirror prod exactly</div></div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--green)">
+        <div class="ct">🚀 Production</div>
+        <div class="cb2"><ul class="cl"><li>Vite build on Render</li><li>Node.js on Render</li><li>Supabase prod project</li><li>Render env vars (strong)</li></ul><div class="badge br" style="margin-top:8px">Never test here</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">Service responsibilities</div>
+    <div class="cb"><div class="cb-head"><span class="cb-fn">Who owns what</span><span class="cb-lg">diagram</span></div><pre><span class="cg">React (browser — visible to users)</span>
+├── Render UI from data
+├── Handle user interactions
+├── Call your Node.js API via fetch()
+└── <span class="cr">NEVER: DB credentials, secret keys, business rules</span>
+
+<span class="cg">Node.js API (Render — your machines)</span>
+├── Authenticate and authorise every request
+├── Validate and sanitise all input
+├── Run business logic
+├── Talk to Supabase
+└── <span class="cr">NEVER: serve HTML/CSS/JS files</span>
+
+<span class="cg">Supabase / PostgreSQL</span>
+├── Store and retrieve data durably
+├── Enforce DB constraints (unique, not null)
+├── Row Level Security (RLS)
+└── <span class="cr">NEVER: business logic, formatting, presentation</span></pre></div>
+    <div class="callout danger"><span class="c-ico">🚨</span><div class="c-bod"><strong>Critical:</strong> React runs in the user's browser. Every variable in React is visible in DevTools. Your Supabase service key in a React env var (VITE_ prefix) means every user has it. Route everything sensitive through Node.js.</div></div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">CORS — the fix for cross-origin requests</div>
+    <div class="sec-desc">Vite runs on :5173, your API on :3001. Different ports = different origins = browser blocks the request. Two solutions:</div>
+    <div class="tabs-wrap" id="cors-wrap">
+      <div class="tab-bar">
+        <button class="tb on" data-tabs="cors-wrap" data-panel="cors-vite">Vite Proxy (local dev)</button>
+        <button class="tb" data-tabs="cors-wrap" data-panel="cors-server">CORS Middleware (production)</button>
+      </div>
+      <div class="tp on" id="cors-vite">
+        <div class="cb"><div class="cb-head"><span class="cb-fn">vite.config.js</span><span class="cb-lg">js</span></div><pre><span class="cm">// Vite proxies /api/* to localhost:3001
+// Browser thinks everything is same origin — no CORS error</span>
+<span class="ck">export default</span> <span class="cf">defineConfig</span>({
+  server: {
+    proxy: {
+      <span class="cs">'/api'</span>: {
+        target: <span class="cs">'http://localhost:3001'</span>,
+        changeOrigin: <span class="ck">true</span>,
+      }
+    }
+  }
+})</pre></div>
+      </div>
+      <div class="tp" id="cors-server">
+        <div class="cb"><div class="cb-head"><span class="cb-fn">server.js</span><span class="cb-lg">js</span></div><pre><span class="ck">const</span> allowedOrigins = [
+  <span class="cs">'http://localhost:5173'</span>,
+  <span class="cs">'https://yourapp.com'</span>,
+];
+app.<span class="cf">use</span>(<span class="cf">cors</span>({
+  origin: (origin, cb) => {
+    <span class="ck">if</span> (!origin || allowedOrigins.<span class="cf">includes</span>(origin)) <span class="cf">cb</span>(<span class="ck">null</span>, <span class="ck">true</span>);
+    <span class="ck">else</span> <span class="cf">cb</span>(<span class="ck">new</span> <span class="cf">Error</span>(<span class="cs">'Not allowed by CORS'</span>));
+  },
+  credentials: <span class="ck">true</span>,
+}));
+
+<span class="cr">// ❌ Never in production — allows ANY origin:</span>
+<span class="cr">// app.use(cors())</span></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LAYER 3 ═══════ -->
+<div class="pg" id="pg-l3">
+  <div class="eyebrow">// layer 03</div>
+  <h1 class="pg-title">App <span class="hl">Architecture</span></h1>
+  <p class="pg-intro">Every folder exists for a reason. Each layer knows only the layer directly below it. Routes call controllers. Controllers call services. Services call DB. Nothing goes backwards.</p>
+
+  <div class="tabs-wrap" id="l3-tabs">
+    <div class="tab-bar">
+      <button class="tb on" data-tabs="l3-tabs" data-panel="l3-stack">Stack</button>
+      <button class="tb" data-tabs="l3-tabs" data-panel="l3-folders">Folder Structure</button>
+      <button class="tb" data-tabs="l3-tabs" data-panel="l3-soc">Separation of Concerns</button>
+      <button class="tb" data-tabs="l3-tabs" data-panel="l3-rest">REST Design</button>
+    </div>
+
+    <!-- ══ STACK TAB ══ -->
+    <div class="tp on" id="l3-stack">
+      <div class="sec-desc" style="margin-bottom:22px">Every tool in your stack has one job. Here is the full picture — what each piece does and how they connect.</div>
+
+      <div style="margin-bottom:14px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Browser</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--blue)">
+            <div class="ct">⚡ Vite</div>
+            <div class="cb2">Dev server with instant HMR. In dev: proxies <code style="font-family:'JetBrains Mono',monospace;font-size:11px">/api/*</code> to Node so you never deal with CORS locally. In production: compiles React into a static <code style="font-family:'JetBrains Mono',monospace;font-size:11px">dist/</code> folder that Render serves.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--blue)">
+            <div class="ct">&#9883;&#65039; React 18</div>
+            <div class="cb2">UI layer only. Renders data it receives. Never talks to the database directly. Communicates with your backend exclusively through <code style="font-family:'JetBrains Mono',monospace;font-size:11px">fetch()</code> via the <code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/</code> layer.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">State Management</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--purple)">
+            <div class="ct">&#128260; TanStack Query v5</div>
+            <div class="cb2">Owns all <strong>server state</strong> — data from your API. Handles caching, deduplication, background refetch, loading and error states automatically. Replaces <code style="font-family:'JetBrains Mono',monospace;font-size:11px">useState + useEffect</code> for fetching entirely.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--purple)">
+            <div class="ct">&#128059; Zustand</div>
+            <div class="cb2">Owns all <strong>client state</strong> — things that live in the browser only. Auth store holds user and token. UI store holds toasts and sidebar. Key advantage: <code style="font-family:'JetBrains Mono',monospace;font-size:11px">getState()</code> works outside React — needed by <code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/client.js</code> to attach tokens.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Routing &amp; Auth</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--teal)">
+            <div class="ct">&#128506;&#65039; React Router v6</div>
+            <div class="cb2">Client-side routing. <code style="font-family:'JetBrains Mono',monospace;font-size:11px">ProtectedRoute</code> wraps routes that require login — redirects to <code style="font-family:'JetBrains Mono',monospace;font-size:11px">/login</code> if not authenticated. Shows loading while auth initialises.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--teal)">
+            <div class="ct">&#128272; Supabase Auth</div>
+            <div class="cb2">Handles signup, login, password hashing, JWT issuance, and token refresh. You never touch bcrypt or jwt.sign(). Frontend calls <code style="font-family:'JetBrains Mono',monospace;font-size:11px">supabase.auth.signInWithPassword()</code> — Supabase returns a session with an access token.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Server (Render Web Service)</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--green)">
+            <div class="ct">&#129001; Node.js 20 + Express</div>
+            <div class="cb2">Your API server. Receives HTTP requests, runs them through middleware (auth &#8594; validate &#8594; rate limit), executes business logic in services, queries Supabase, and sends JSON back. The 4-layer architecture lives here.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--green)">
+            <div class="ct">&#9989; Joi</div>
+            <div class="cb2">Validates and sanitises request bodies before they reach controllers. <code style="font-family:'JetBrains Mono',monospace;font-size:11px">stripUnknown: true</code> silently removes extra fields — a free security layer. Bad data never reaches your services.</div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--green)">
+            <div class="ct">&#129395; Pino</div>
+            <div class="cb2">Structured JSON logging. Every request logged with method, URL, status, duration, and userId. Searchable in Render's dashboard. Pretty-printed in dev, raw JSON in production.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--green)">
+            <div class="ct">&#128737;&#65039; Helmet + Rate Limit</div>
+            <div class="cb2">Helmet sets HTTP security headers (XSS, clickjacking, MIME sniffing protection). Rate limiter caps at 100 req / 15 min / IP. Both added in one line each in <code style="font-family:'JetBrains Mono',monospace;font-size:11px">server.js</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Data</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--amber)">
+            <div class="ct">&#128452;&#65039; Supabase — PostgreSQL</div>
+            <div class="cb2">Managed Postgres. Two keys: <strong>service role key</strong> — backend only, full DB access, bypasses RLS. <strong>Anon key</strong> — frontend safe, RLS rules protect data. <span class="tr">Never swap them.</span></div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--amber)">
+            <div class="ct">&#128274; Row Level Security (RLS)</div>
+            <div class="cb2">Database-level access rules on every table. Even if someone calls Supabase directly with the anon key, they can only see rows they own. Your service layer adds a second ownership check on top.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">Platform</div>
+        <div class="g2">
+          <div class="card" style="border-left:3px solid var(--accent)">
+            <div class="ct">&#128640; Render — Static Site</div>
+            <div class="cb2">Serves the Vite <code style="font-family:'JetBrains Mono',monospace;font-size:11px">dist/</code> build. Auto-deploys on git push. Injects <code style="font-family:'JetBrains Mono',monospace;font-size:11px">VITE_</code> env vars at build time. Free tier is good for staging.</div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--accent)">
+            <div class="ct">&#128640; Render — Web Service</div>
+            <div class="cb2">Runs your Node.js API. Auto-deploys on git push. Hits <code style="font-family:'JetBrains Mono',monospace;font-size:11px">/health</code> after every deploy — 200 swaps traffic to new version, 503 keeps the old version live. Zero downtime.</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="div" style="margin:18px 0">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:12px">Full request flow</div>
+      <div class="cb"><div class="cb-head"><span class="cb-fn">User action to database and back</span><span class="cb-lg">diagram</span></div><pre>User clicks button
+  &#8594; React component calls <span class="cf">usePosts</span>()              <span class="cm">&#8592; TanStack Query hook</span>
+    &#8594; calls <span class="cf">postsApi.getAll</span>()                   <span class="cm">&#8592; api/ layer</span>
+      &#8594; <span class="cf">apiClient.get</span>(<span class="cs">&#39;/api/posts&#39;</span>)              <span class="cm">&#8592; attaches Bearer token from Zustand</span>
+        &#8594; HTTPS request hits Render (Node.js)
+          &#8594; <span class="cf">authMiddleware</span>                       <span class="cm">&#8592; supabase.auth.getUser(token)</span>
+          &#8594; <span class="cf">postsController.getAll</span>                <span class="cm">&#8592; extracts page/limit from req.query</span>
+            &#8594; <span class="cf">postsService.getAll</span>                  <span class="cm">&#8592; applies business rules</span>
+              &#8594; <span class="cf">postsQueries.findAll</span>               <span class="cm">&#8592; Supabase SDK &#8594; PostgreSQL</span>
+              &#8592; rows returned as JSON
+            &#8592; controller sends res.status(200).json(...)
+          &#8592; HTTPS response
+        &#8592; TanStack Query caches result, isLoading &#8594; false
+      &#8592; component re-renders with posts</pre></div>
+    </div>
+
+    <!-- ══ FOLDER STRUCTURE TAB ══ -->
+    <div class="tp" id="l3-folders">
+<div class="sec">
+    <div class="sec-title">Folder structure</div>
+    <div class="g2">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);margin-bottom:7px">backend/</div>
+        <div class="cb"><pre>backend/
+├── server.js         <span class="cm"># entry point</span>
+├── <span class="cr">.env.local</span>        <span class="cm"># never commit!</span>
+├── .env.example      <span class="cm"># commit this</span>
+└── src/
+    ├── routes/       <span class="cm"># URL definitions</span>
+    ├── controllers/  <span class="cm"># req/res bridge</span>
+    ├── services/     <span class="cm"># business logic ←</span>
+    ├── middleware/   <span class="cm"># auth, validate</span>
+    ├── db/           <span class="cm"># supabase queries</span>
+    ├── config/       <span class="cm"># env.js</span>
+    └── utils/        <span class="cm"># jwt, helpers</span></pre></div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);margin-bottom:7px">frontend/src/</div>
+        <div class="cb"><pre>frontend/src/
+├── pages/       <span class="cm"># route-level views</span>
+├── components/  <span class="cm"># reusable UI</span>
+├── hooks/       <span class="cm"># useUsers, useAuth</span>
+├── api/         <span class="cm"># all fetch() calls</span>
+├── store/       <span class="cm"># Zustand stores</span>
+│   ├── auth.store.js
+│   └── ui.store.js
+└── utils/       <span class="cm"># formatters</span></pre></div>
+      </div>
+    </div>
+  </div>
+
+      </div>
+
+    <!-- ══ SOC TAB ══ -->
+    <div class="tp" id="l3-soc">
+
+
+  <div class="sec">
+    <div class="sec-title">Separation of concerns — 4 layers, 1 feature</div>
+    <div class="sec-desc">Trace "GET /api/users" through all four layers. Each layer only knows about the one directly below it.</div>
+    <div class="step-bar" id="soc-bar">
+      <button class="sb2 on" data-step="soc" data-idx="0">Route</button>
+      <button class="sb2" data-step="soc" data-idx="1">Controller</button>
+      <button class="sb2" data-step="soc" data-idx="2">Service</button>
+      <button class="sb2" data-step="soc" data-idx="3">DB Query</button>
+    </div>
+    <div class="sc">
+      <div class="s-lbl" id="soc-lbl">routes/users.routes.js — Layer 1 of 4</div>
+      <div class="s-ttl" id="soc-ttl">Route — URL mapping only</div>
+      <div class="s-dsc" id="soc-dsc">Route files do ONE thing: map URL + method to a controller. Zero logic. If you find if/else in a route file, move it to the service.</div>
+      <div class="cb"><div class="cb-head"><span class="cb-fn" id="soc-fn">routes/users.routes.js</span><span class="cb-lg">js</span></div><pre id="soc-code"><span class="ck">import</span> { Router } <span class="ck">from</span> <span class="cs">'express'</span>;
+<span class="ck">import</span> { authMiddleware } <span class="ck">from</span> <span class="cs">'../middleware/auth.middleware.js'</span>;
+<span class="ck">import</span> * <span class="ck">as</span> ctl <span class="ck">from</span> <span class="cs">'../controllers/users.controller.js'</span>;
+
+<span class="ck">const</span> router = <span class="cf">Router</span>();
+
+<span class="cm">// This is ALL a route file does:</span>
+router.<span class="cf">get</span>(<span class="cs">'/'</span>, authMiddleware, ctl.getAll);
+router.<span class="cf">post</span>(<span class="cs">'/'</span>, authMiddleware, ctl.create);
+router.<span class="cf">patch</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.update);
+router.<span class="cf">delete</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.remove);
+
+<span class="ck">export default</span> router;</pre></div>
+    </div>
+  </div>
+
+      </div>
+
+    <!-- ══ REST TAB ══ -->
+    <div class="tp" id="l3-rest">
+
+
+  <div class="sec">
+    <div class="sec-title">REST conventions</div>
+    <div class="cb"><div class="cb-head"><span class="cb-fn">URL design rules</span><span class="cb-lg">http</span></div><pre><span class="cg">✓ Correct — URL is noun, method is verb</span>
+GET    /api/users          → list all users
+GET    /api/users/:id      → get one user
+POST   /api/users          → create a user
+PATCH  /api/users/:id      → update specific fields
+DELETE /api/users/:id      → delete a user
+GET    /api/users/:id/posts → posts by this user
+
+<span class="cr">✗ Wrong — verbs in URLs</span>
+GET  /api/getUsers
+POST /api/deleteUser
+POST /api/createPost</pre></div>
+  </div>
+</div>    </div>
+
+  </div>
+</div>
+
+<div class="pg" id="pg-l4">
+  <div class="eyebrow">// layer 04</div>
+  <h1 class="pg-title"><span class="hl">Low-Level Code</span></h1>
+  <p class="pg-intro">This is where you spend 90% of your coding time. These patterns separate code that works locally from code that survives production.</p>
+
+  <div class="tabs-wrap" id="l4-wrap">
+    <div class="tab-bar">
+      <button class="tb on" data-tabs="l4-wrap" data-panel="l4-async">Async/Await</button>
+      <button class="tb" data-tabs="l4-wrap" data-panel="l4-errors">Error Handling</button>
+      <button class="tb" data-tabs="l4-wrap" data-panel="l4-db">DB Queries</button>
+      <button class="tb" data-tabs="l4-wrap" data-panel="l4-val">Validation</button>
+      <button class="tb" data-tabs="l4-wrap" data-panel="l4-sec">Security</button>
+    </div>
+
+    <div class="tp on" id="l4-async">
+      <div class="card">
+        <div class="ct tr">❌ Sequential awaits — unnecessarily slow</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Slow: 240ms total</span><span class="cb-lg">js</span></div><pre><span class="cm">// Each waits for previous: 100ms + 80ms + 60ms = 240ms</span>
+<span class="ck">const</span> user    = <span class="ck">await</span> <span class="cf">getUser</span>(id);    <span class="cm">// 100ms</span>
+<span class="ck">const</span> posts   = <span class="ck">await</span> <span class="cf">getPosts</span>(id);   <span class="cm">// 80ms</span>
+<span class="ck">const</span> friends = <span class="ck">await</span> <span class="cf">getFriends</span>(id); <span class="cm">// 60ms</span></pre></div>
+        <div class="ct tg" style="margin-top:14px">✅ Promise.all — run in parallel</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Fast: 100ms total</span><span class="cb-lg">js</span></div><pre><span class="cm">// All fire at once — total is the LONGEST, not the sum</span>
+<span class="ck">const</span> [user, posts, friends] = <span class="ck">await</span> Promise.<span class="cf">all</span>([
+  <span class="cf">getUser</span>(id),
+  <span class="cf">getPosts</span>(id),
+  <span class="cf">getFriends</span>(id),
+]);
+<span class="cm">// Rule: if B doesn't need A's result → run in parallel</span></pre></div>
+      </div>
+      <div class="card">
+        <div class="ct tr">❌ Await inside a loop</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Bad — 50 sequential DB calls</span><span class="cb-lg">js</span></div><pre><span class="ck">for</span> (<span class="ck">const</span> id <span class="ck">of</span> userIds) {
+  <span class="ck">const</span> user = <span class="ck">await</span> <span class="cf">getUser</span>(id); <span class="cm">// waits each time!</span>
+  results.<span class="cf">push</span>(user);
+}</pre></div>
+        <div class="ct tg" style="margin-top:14px">✅ Promise.all with .map()</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Good — 50 concurrent calls</span><span class="cb-lg">js</span></div><pre><span class="ck">const</span> results = <span class="ck">await</span> Promise.<span class="cf">all</span>(
+  userIds.<span class="cf">map</span>(id => <span class="cf">getUser</span>(id))
+);</pre></div>
+      </div>
+    </div>
+
+    <div class="tp" id="l4-errors">
+      <div class="cb"><div class="cb-head"><span class="cb-fn">middleware/error.middleware.js</span><span class="cb-lg">js</span></div><pre><span class="ck">export const</span> errorHandler = (err, req, res, next) => {
+  <span class="cm">// 1. Full details to YOUR logs — never to the client</span>
+  console.<span class="cf">error</span>({ message: err.message, stack: err.stack, url: req.url });
+
+  <span class="cm">// 2. Map error codes to HTTP status</span>
+  <span class="ck">const</span> statusMap = {
+    NOT_FOUND: <span class="cn">404</span>, FORBIDDEN: <span class="cn">403</span>, UNAUTHORIZED: <span class="cn">401</span>,
+    VALIDATION: <span class="cn">400</span>, CONFLICT: <span class="cn">409</span>,
+  };
+  <span class="ck">const</span> status = statusMap[err.message] ?? <span class="cn">500</span>;
+
+  <span class="cm">// 3. Never leak internals to client in production</span>
+  <span class="ck">const</span> message = status === <span class="cn">500</span> && process.env.NODE_ENV === <span class="cs">'production'</span>
+    ? <span class="cs">'Something went wrong.'</span>
+    : err.message;
+
+  res.<span class="cf">status</span>(status).<span class="cf">json</span>({ error: { message, status, code: err.message } });
+};
+
+<span class="cm">// In server.js — MUST be last middleware registered</span>
+app.<span class="cf">use</span>(errorHandler);
+
+<span class="cm">// Now in any service — just throw a named error:</span>
+<span class="ck">if</span> (!user)               <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'NOT_FOUND'</span>);
+<span class="ck">if</span> (user.id !== myId)    <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'FORBIDDEN'</span>);</pre></div>
+      <div class="callout success"><span class="c-ico">💡</span><div class="c-bod"><strong>asyncHandler wrapper</strong> — eliminates try/catch from every controller:<br><code style="font-family:'JetBrains Mono',monospace;font-size:11px">export const asyncHandler = (fn) => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(next);</code></div></div>
+    </div>
+
+    <div class="tp" id="l4-db">
+      <div class="card">
+        <div class="ct">SQL Injection — why Supabase SDK protects you</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Safe vs dangerous</span><span class="cb-lg">js</span></div><pre><span class="cr">// ❌ DANGEROUS — attacker sends: "'; DROP TABLE users; --"</span>
+<span class="cr">const q = `SELECT * FROM users WHERE email = '${req.body.email}'`;</span>
+
+<span class="cg">// ✅ Supabase SDK uses parameterised queries automatically</span>
+<span class="ck">const</span> { data } = <span class="ck">await</span> supabase
+  .<span class="cf">from</span>(<span class="cs">'users'</span>)
+  .<span class="cf">select</span>(<span class="cs">'id, name, email'</span>)  <span class="cm">// never SELECT *</span>
+  .<span class="cf">eq</span>(<span class="cs">'email'</span>, req.body.email) <span class="cm">// parameterised — safe</span>
+  .<span class="cf">limit</span>(<span class="cn">20</span>);                  <span class="cm">// always limit results</span></pre></div>
+      </div>
+      <div class="card">
+        <div class="ct">N+1 Queries — the silent performance killer</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">101 queries vs 1</span><span class="cb-lg">js</span></div><pre><span class="cr">// ❌ N+1 — 1 + 1 per post = 101 queries for 100 posts</span>
+<span class="cr">posts.map(p => supabase.from('users').eq('id', p.user_id))</span>
+
+<span class="cg">// ✅ JOIN — 1 query total</span>
+<span class="ck">const</span> { data } = <span class="ck">await</span> supabase
+  .<span class="cf">from</span>(<span class="cs">'posts'</span>)
+  .<span class="cf">select</span>(<span class="cs">`
+    id, title, body,
+    author:users ( id, name, avatar_url )
+  `</span>);</pre></div>
+      </div>
+      <div class="card">
+        <div class="ct">Pagination — never return unbounded results</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">db/posts.queries.js</span><span class="cb-lg">js</span></div><pre><span class="ck">export const</span> <span class="cf">getPosts</span> = <span class="ck">async</span> ({ page = <span class="cn">1</span>, limit = <span class="cn">20</span> }) => {
+  <span class="ck">const</span> safeLimit = Math.<span class="cf">min</span>(limit, <span class="cn">100</span>); <span class="cm">// cap at 100</span>
+  <span class="ck">const</span> offset = (page - <span class="cn">1</span>) * safeLimit;
+
+  <span class="ck">const</span> { data, count } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'posts'</span>)
+    .<span class="cf">select</span>(<span class="cs">'id, title'</span>, { count: <span class="cs">'exact'</span> })
+    .<span class="cf">order</span>(<span class="cs">'created_at'</span>, { ascending: <span class="ck">false</span> })
+    .<span class="cf">range</span>(offset, offset + safeLimit - <span class="cn">1</span>);
+
+  <span class="ck">return</span> { data, meta: { total: count, page, limit: safeLimit } };
+};</pre></div>
+      </div>
+    </div>
+
+    <div class="tp" id="l4-val">
+      <div class="cb"><div class="cb-head"><span class="cb-fn">middleware/validate.middleware.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> Joi <span class="ck">from</span> <span class="cs">'joi'</span>;
+
+<span class="cm">// Define schema once, reuse everywhere</span>
+<span class="ck">export const</span> createUserSchema = Joi.<span class="cf">object</span>({
+  name:     Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">2</span>).<span class="cf">max</span>(<span class="cn">100</span>).<span class="cf">trim</span>().<span class="cf">required</span>(),
+  email:    Joi.<span class="cf">string</span>().<span class="cf">email</span>().<span class="cf">lowercase</span>().<span class="cf">required</span>(),
+  password: Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">8</span>).<span class="cf">max</span>(<span class="cn">128</span>).<span class="cf">required</span>(),
+});
+
+<span class="cm">// Middleware factory — pass any Joi schema</span>
+<span class="ck">export const</span> <span class="cf">validateBody</span> = (schema) => (req, res, next) => {
+  <span class="ck">const</span> { error, value } = schema.<span class="cf">validate</span>(req.body, {
+    abortEarly:   <span class="ck">false</span>,  <span class="cm">// collect ALL errors at once</span>
+    stripUnknown: <span class="ck">true</span>,   <span class="cm">// silently remove extra fields ← security!</span>
+    convert:      <span class="ck">true</span>,   <span class="cm">// coerce types: "2" → 2</span>
+  });
+  <span class="ck">if</span> (error) <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">400</span>).<span class="cf">json</span>({
+    error: { code: <span class="cs">'VALIDATION'</span>, details: error.details.<span class="cf">map</span>(d => d.message) }
+  });
+  req.body = value; <span class="cm">// replace with clean, sanitised value</span>
+  <span class="cf">next</span>();
+};
+
+<span class="cm">// In route — validation runs BEFORE the controller</span>
+router.<span class="cf">post</span>(<span class="cs">'/'</span>, <span class="cf">validateBody</span>(createUserSchema), ctl.create);</pre></div>
+      <div class="callout info"><span class="c-ico">ℹ️</span><div class="c-bod"><strong>stripUnknown: true</strong> is your silent security guard. If a user POSTs <code style="font-family:'JetBrains Mono',monospace;font-size:11px">{ name:"Alice", isAdmin:true }</code> and your schema doesn't include <code style="font-family:'JetBrains Mono',monospace;font-size:11px">isAdmin</code>, Joi silently removes it before it reaches your service.</div></div>
+    </div>
+
+    <div class="tp" id="l4-sec">
+      <div class="card">
+        <div class="ct">🔐 bcrypt — never store plain passwords</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">services/auth.service.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> bcrypt <span class="ck">from</span> <span class="cs">'bcrypt'</span>;
+
+<span class="cm">// Signup — hash before storing</span>
+<span class="ck">const</span> hash = <span class="ck">await</span> bcrypt.<span class="cf">hash</span>(plainPassword, <span class="cn">12</span>);
+<span class="cm">// Store hash — never the plain text</span>
+
+<span class="cm">// Login — same error for wrong email AND wrong password
+// This prevents user enumeration attacks</span>
+<span class="ck">const</span> valid = <span class="ck">await</span> bcrypt.<span class="cf">compare</span>(plainPassword, user.password_hash);
+<span class="ck">if</span> (!valid) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'UNAUTHORIZED'</span>);</pre></div>
+      </div>
+      <div class="card">
+        <div class="ct tr">🚨 Never trust req.body for ownership</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn">Most common logic vulnerability</span><span class="cb-lg">js</span></div><pre><span class="cr">// ❌ VULNERABLE — attacker sends any userId they want</span>
+<span class="cr">const { userId } = req.body;</span>
+<span class="cr">await postsService.update(userId, ...);</span>
+
+<span class="cg">// ✅ CORRECT — userId from verified JWT only</span>
+<span class="ck">const</span> userId = req.user.id; <span class="cm">// set by authMiddleware, tamper-proof</span>
+
+<span class="cm">// Then in service — verify ownership:</span>
+<span class="ck">const</span> post = <span class="ck">await</span> postsQueries.<span class="cf">findById</span>(postId);
+<span class="ck">if</span> (post.user_id !== userId) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'FORBIDDEN'</span>);</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LAYER 5 ═══════ -->
+<div class="pg" id="pg-l5">
+  <div class="eyebrow">// layer 05</div>
+  <h1 class="pg-title"><span class="hl">Production</span></h1>
+  <p class="pg-intro">The gap most junior devs never cross. Building things is one skill. Making them run reliably for real users is another entirely.</p>
+
+  <div class="sec">
+    <div class="sec-title">Render setup — two services, always separate</div>
+    <div class="cb"><div class="cb-head"><span class="cb-fn">Render Dashboard config</span><span class="cb-lg">yaml</span></div><pre><span class="cm"># Service 1: Static Site (React frontend)</span>
+Root directory:  frontend/
+Build command:   npm install && npm run build
+Publish dir:     dist/
+Env vars:
+  VITE_API_URL = https://api.yourapp.com
+
+<span class="cm"># Service 2: Web Service (Node.js API)</span>
+Root directory:  backend/
+Build command:   npm install
+Start command:   node src/server.js
+Health check:    /health
+Env vars:
+  NODE_ENV             = production
+  SUPABASE_URL         = https://xyz.supabase.co
+  SUPABASE_SERVICE_KEY = eyJhbGc...
+  JWT_SECRET           = &lt;64-char random string&gt;
+  ALLOWED_ORIGINS      = https://yourapp.com</pre></div>
+    <div class="cb" style="margin-top:12px"><div class="cb-head"><span class="cb-fn">Health check — required</span><span class="cb-lg">js</span></div><pre><span class="cm">// Render hits this after every deploy
+// 200 = swap traffic to new version. 503 = abort, keep old version.</span>
+app.<span class="cf">get</span>(<span class="cs">'/health'</span>, <span class="ck">async</span> (req, res) => {
+  <span class="ck">try</span> {
+    <span class="ck">const</span> { error } = <span class="ck">await</span> supabase.<span class="cf">from</span>(<span class="cs">'users'</span>).<span class="cf">select</span>(<span class="cs">'count'</span>).<span class="cf">limit</span>(<span class="cn">1</span>);
+    <span class="ck">if</span> (error) <span class="ck">throw</span> error;
+    res.<span class="cf">status</span>(<span class="cn">200</span>).<span class="cf">json</span>({ status: <span class="cs">'ok'</span>, db: <span class="cs">'connected'</span> });
+  } <span class="ck">catch</span> {
+    res.<span class="cf">status</span>(<span class="cn">503</span>).<span class="cf">json</span>({ status: <span class="cs">'error'</span>, db: <span class="cs">'disconnected'</span> });
+  }
+});</pre></div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">Structured logging with Pino</div>
+    <div class="cb"><div class="cb-head"><span class="cb-fn">utils/logger.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> pino <span class="ck">from</span> <span class="cs">'pino'</span>; <span class="cm">// npm install pino pino-pretty</span>
+
+<span class="ck">export const</span> logger = <span class="cf">pino</span>({
+  level: process.env.LOG_LEVEL || <span class="cs">'info'</span>,
+  transport: process.env.NODE_ENV !== <span class="cs">'production'</span>
+    ? { target: <span class="cs">'pino-pretty'</span>, options: { colorize: <span class="ck">true</span> } }
+    : <span class="ck">undefined</span>, <span class="cm">// JSON in production — Render streams it</span>
+});
+
+<span class="cr">// ❌ Junior: console.log('user created', user)</span>
+<span class="cg">// ✅ Senior: structured, searchable, levelled</span>
+logger.<span class="cf">info</span>({ userId: user.id, email: user.email }, <span class="cs">'User created'</span>);
+logger.<span class="cf">warn</span>({ userId, postId }, <span class="cs">'Ownership violation attempt'</span>);
+logger.<span class="cf">error</span>({ err, url: req.url }, <span class="cs">'Unhandled error'</span>);</pre></div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">Production checklist</div>
+    <div class="card" style="border-color:var(--red)">
+      <div class="ct tr">🔴 Critical — do not ship without these</div>
+      <ul class="cl">
+        <li>Secrets in env vars only — nothing hardcoded in code</li>
+        <li>Passwords hashed with bcrypt (saltRounds: 12 minimum)</li>
+        <li>JWT_SECRET is 64+ char random string — not a word</li>
+        <li>GET /health returns 200 with DB connectivity check</li>
+        <li>Separate Supabase projects for dev and prod</li>
+        <li>.env files in .gitignore — verify: <code style="font-family:'JetBrains Mono',monospace;font-size:11px">git ls-files | grep .env</code></li>
+        <li>Global error handler is the last middleware in server.js</li>
+        <li>500 errors return generic message in production</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--amber);margin-top:12px">
+      <div class="ct tam">🟡 High priority</div>
+      <ul class="cl">
+        <li>CORS locked to your domain only (not open cors())</li>
+        <li>Helmet middleware installed (HTTP security headers)</li>
+        <li>Rate limiting on /auth/login and /auth/signup</li>
+        <li>All list endpoints have a LIMIT (cap at 100)</li>
+        <li>Input validated before reaching controllers (Joi)</li>
+        <li>Uptime monitoring — UptimeRobot free tier pinging /health</li>
+        <li>Error monitoring — Sentry free tier for stack traces</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FRONTEND ═══════ -->
+<div class="pg" id="pg-fe">
+  <div class="eyebrow">// frontend architecture</div>
+  <h1 class="pg-title">React <span class="hl">Architecture</span></h1>
+  <p class="pg-intro">Two completely different kinds of state. Mixing them is the most common cause of bugs, stale data, and overcomplicated React code.</p>
+
+  <div class="tabs-wrap" id="fe-tabs">
+    <div class="tab-bar">
+      <button class="tb on" data-tabs="fe-tabs" data-panel="fe-overview">Overview</button>
+      <button class="tb" data-tabs="fe-tabs" data-panel="fe-server">Server State (TanStack)</button>
+      <button class="tb" data-tabs="fe-tabs" data-panel="fe-client">Client State (Zustand)</button>
+      <button class="tb" data-tabs="fe-tabs" data-panel="fe-together">Together</button>
+    </div>
+
+    <div class="tp on" id="fe-overview">
+      <div class="g2">
+        <div class="card" style="border-top:2px solid var(--teal)">
+          <div class="ct tt">Server State</div>
+          <div class="cb2"><p style="margin-bottom:8px">Lives in the database. React holds a <em>cached copy</em>.</p><ul class="cl"><li>Users, posts, products</li><li>User profile data</li><li>Orders, messages</li><li>Any data from an API</li></ul><div class="badge bt" style="margin-top:8px">TanStack Query</div></div>
+        </div>
+        <div class="card" style="border-top:2px solid var(--purple)">
+          <div class="ct tp2">Client State</div>
+          <div class="cb2"><p style="margin-bottom:8px">Lives only in the browser. Gone on page refresh.</p><ul class="cl"><li>Modal open/closed</li><li>Form input values</li><li>Active tab, step</li><li>Logged-in user token</li></ul><div class="badge bp" style="margin-top:8px">useState / Zustand</div></div>
+        </div>
+      </div>
+      <div class="callout danger"><span class="c-ico">🚫</span><div class="c-bod"><strong>The golden rule:</strong> Never put server data in Zustand. Never manage async/loading/error with useState. TanStack Query owns server data. Zustand owns UI state.</div></div>
+      <div class="cb" style="margin-top:16px"><div class="cb-head"><span class="cb-fn">Decision tree</span><span class="cb-lg">logic</span></div><pre>State needed in multiple components?
+│
+├── NO  → <span class="cg">useState</span>. Done.
+│
+└── YES → Is it data from the server (API)?
+          │
+          ├── YES → <span class="cg">TanStack Query</span>. Not a store.
+          │
+          └── NO  → <span class="cg">Zustand</span></pre></div>
+    </div>
+
+    <div class="tp" id="fe-server">
+      <div class="sec-title" style="margin-bottom:6px">TanStack Query — server state</div>
+      <div class="sec-desc">Replaces useState + useEffect. Gives you caching, deduplication, background refetch, loading/error state — free.</div>
+
+      <div class="step-bar" id="tsq-bar">
+        <button class="sb2 on" data-step="tsq" data-idx="0">useQuery</button>
+        <button class="sb2" data-step="tsq" data-idx="1">useMutation</button>
+        <button class="sb2" data-step="tsq" data-idx="2">Cache Invalidation</button>
+        <button class="sb2" data-step="tsq" data-idx="3">API Layer</button>
+      </div>
+      <div class="sc">
+        <div class="s-lbl" id="tsq-lbl">Reading data</div>
+        <div class="s-ttl" id="tsq-ttl">useQuery — fetch and cache automatically</div>
+        <div class="s-dsc" id="tsq-dsc">Two components calling the same queryKey share one cached result. Only one network request fires. Replaces the useState + useEffect + loading + error pattern entirely.</div>
+        <div class="cb"><div class="cb-head"><span class="cb-fn" id="tsq-fn">hooks/useUsers.js</span><span class="cb-lg">js</span></div><pre id="tsq-code"><span class="ck">import</span> { useQuery } <span class="ck">from</span> <span class="cs">'@tanstack/react-query'</span>;
+
+<span class="ck">export const</span> <span class="cf">useUsers</span> = (page = <span class="cn">1</span>) => {
+  <span class="ck">return</span> <span class="cf">useQuery</span>({
+    queryKey: [<span class="cs">'users'</span>, page],
+    queryFn:  () => <span class="cf">fetch</span>(<span class="cs">`/api/users?page=<span class="ck">${</span>page<span class="ck">}</span>`</span>).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+    staleTime: <span class="cn">1000</span> * <span class="cn">60</span> * <span class="cn">5</span>, <span class="cm">// fresh 5 min — no refetch</span>
+    retry:     <span class="cn">3</span>,              <span class="cm">// auto-retry on failure</span>
+  });
+};
+
+<span class="cm">// Component — zero fetching/loading/error boilerplate</span>
+<span class="ck">const</span> <span class="cf">UsersList</span> = () => {
+  <span class="ck">const</span> { data, isLoading, error } = <span class="cf">useUsers</span>();
+  <span class="ck">if</span> (isLoading) <span class="ck">return</span> &lt;Spinner /&gt;;
+  <span class="ck">if</span> (error)     <span class="ck">return</span> &lt;p&gt;{error.message}&lt;/p&gt;;
+  <span class="ck">return</span> &lt;ul&gt;{data.data.<span class="cf">map</span>(u => &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+};</pre></div>
+      </div>
+    </div>
+
+    <div class="tp" id="fe-client">
+      <div class="sec-title" style="margin-bottom:6px">Zustand — client state</div>
+      <div class="sec-desc">A store is state that lives outside any component. Any component reads it directly — no prop drilling.</div>
+      <div class="cb"><div class="cb-head"><span class="cb-fn">store/auth.store.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> { create } <span class="ck">from</span> <span class="cs">'zustand'</span>;
+
+<span class="ck">export const</span> <span class="cf">useAuthStore</span> = <span class="cf">create</span>((set, get) => ({
+  <span class="cm">// STATE</span>
+  user:  <span class="ck">null</span>,
+  token: <span class="ck">null</span>,
+
+  <span class="cm">// ACTIONS</span>
+  <span class="cf">login</span>: (user, token) => {
+    <span class="cf">set</span>({ user, token });
+    localStorage.<span class="cf">setItem</span>(<span class="cs">'token'</span>, token);
+  },
+  <span class="cf">logout</span>: () => {
+    <span class="cf">set</span>({ user: <span class="ck">null</span>, token: <span class="ck">null</span> });
+    localStorage.<span class="cf">removeItem</span>(<span class="cs">'token'</span>);
+  },
+  <span class="cf">isAdmin</span>: () => <span class="cf">get</span>().user?.role === <span class="cs">'admin'</span>,
+}));</pre></div>
+      <div class="cb" style="margin-top:12px"><div class="cb-head"><span class="cb-fn">Any component — no prop drilling needed</span><span class="cb-lg">js</span></div><pre><span class="cm">// Header.jsx — reads only what it needs</span>
+<span class="ck">const</span> user   = <span class="cf">useAuthStore</span>(s => s.user);   <span class="cm">// re-renders only on user change</span>
+<span class="ck">const</span> logout = <span class="cf">useAuthStore</span>(s => s.logout);
+
+<span class="cm">// AdminBadge.jsx — completely separate component, same store</span>
+<span class="ck">const</span> isAdmin = <span class="cf">useAuthStore</span>(s => s.<span class="cf">isAdmin</span>());
+
+<span class="cm">// Always use selectors (s => s.user) not the whole store
+// Prevents unnecessary re-renders</span></pre></div>
+      <div class="cb" style="margin-top:12px"><div class="cb-head"><span class="cb-fn">store/ui.store.js — global UI state</span><span class="cb-lg">js</span></div><pre><span class="ck">export const</span> <span class="cf">useUIStore</span> = <span class="cf">create</span>((set) => ({
+  sidebarOpen: <span class="ck">true</span>,
+  <span class="cf">toggleSidebar</span>: () => <span class="cf">set</span>(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+  toasts: [],
+  <span class="cf">addToast</span>:    (msg, type = <span class="cs">'info'</span>) =>
+    <span class="cf">set</span>(s => ({ toasts: [...s.toasts, { id: Date.<span class="cf">now</span>(), msg, type }] })),
+  <span class="cf">removeToast</span>: (id) =>
+    <span class="cf">set</span>(s => ({ toasts: s.toasts.<span class="cf">filter</span>(t => t.id !== id) })),
+}));</pre></div>
+    </div>
+
+    <div class="tp" id="fe-together">
+      <div class="sec-title" style="margin-bottom:6px">Login flow — TanStack + Zustand together</div>
+      <div class="sec-desc">The canonical pattern: TanStack handles the network call. On success, it hands the result to Zustand to store for the rest of the app.</div>
+      <div class="cb"><div class="cb-head"><span class="cb-fn">hooks/useLogin.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> { useMutation } <span class="ck">from</span> <span class="cs">'@tanstack/react-query'</span>;
+<span class="ck">import</span> { useAuthStore } <span class="ck">from</span> <span class="cs">'../store/auth.store'</span>;
+
+<span class="ck">export const</span> <span class="cf">useLogin</span> = () => {
+  <span class="ck">const</span> login = <span class="cf">useAuthStore</span>(s => s.login);
+
+  <span class="ck">return</span> <span class="cf">useMutation</span>({
+    <span class="cm">// TanStack handles: network call, isPending, error state</span>
+    mutationFn: ({ email, password }) =>
+      <span class="cf">fetch</span>(<span class="cs">'/api/auth/login'</span>, {
+        method: <span class="cs">'POST'</span>,
+        headers: { <span class="cs">'Content-Type'</span>: <span class="cs">'application/json'</span> },
+        body: JSON.<span class="cf">stringify</span>({ email, password }),
+      }).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+
+    <span class="cm">// On success: hand result to Zustand for the whole app</span>
+    onSuccess: (data) => {
+      <span class="cf">login</span>(data.user, data.token);
+    },
+  });
+};
+
+<span class="cm">// LoginPage.jsx — component stays clean</span>
+<span class="ck">const</span> { mutate, isPending, error } = <span class="cf">useLogin</span>();
+<span class="cm">// isPending: true while in flight — disable the submit button
+// error: set if failed — show message to user
+// mutate({ email, password }): fire the request</span></pre></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ BACKEND ═══════ -->
+<div class="pg" id="pg-be">
+  <div class="eyebrow">// backend architecture</div>
+  <h1 class="pg-title">Node.js <span class="hl">Architecture</span></h1>
+  <p class="pg-intro">Four layers. Each knows only the layer below. Routes call controllers. Controllers call services. Services call DB. This is what makes a backend maintainable at scale.</p>
+
+  <div class="sec">
+    <div class="sec-title">The four-layer flow</div>
+    <div class="flow">
+      <div class="fn2" style="border-color:var(--blue);color:var(--blue)">Route</div>
+      <div class="fa">→</div>
+      <div class="fn2" style="border-color:var(--teal);color:var(--teal)">Controller</div>
+      <div class="fa">→</div>
+      <div class="fn2" style="border-color:var(--purple);color:var(--purple)">Service</div>
+      <div class="fa">→</div>
+      <div class="fn2" style="border-color:var(--amber);color:var(--amber)">DB Query</div>
+      <div class="fa">→</div>
+      <div class="fn2" style="border-color:var(--green);color:var(--green)">Supabase</div>
+    </div>
+
+    <div class="step-bar" id="be-bar">
+      <button class="sb2 on" data-step="be" data-idx="0">Route</button>
+      <button class="sb2" data-step="be" data-idx="1">Controller</button>
+      <button class="sb2" data-step="be" data-idx="2">Service</button>
+      <button class="sb2" data-step="be" data-idx="3">DB Layer</button>
+    </div>
+    <div class="sc">
+      <div class="s-lbl" id="be-lbl">routes/users.routes.js</div>
+      <div class="s-ttl" id="be-ttl">Route — URL definitions only</div>
+      <div class="s-dsc" id="be-dsc">Zero logic. Maps URL + method to controller. Applies middleware. If you find business logic in a route file, it belongs in the service.</div>
+      <div class="cb"><div class="cb-head"><span class="cb-fn" id="be-fn">routes/users.routes.js</span><span class="cb-lg">js</span></div><pre id="be-code"><span class="ck">import</span> { Router } <span class="ck">from</span> <span class="cs">'express'</span>;
+<span class="ck">import</span> { authMiddleware } <span class="ck">from</span> <span class="cs">'../middleware/auth.middleware.js'</span>;
+<span class="ck">import</span> { validateBody } <span class="ck">from</span> <span class="cs">'../middleware/validate.middleware.js'</span>;
+<span class="ck">import</span> { createUserSchema } <span class="ck">from</span> <span class="cs">'../schemas/user.schema.js'</span>;
+<span class="ck">import</span> * <span class="ck">as</span> ctl <span class="ck">from</span> <span class="cs">'../controllers/users.controller.js'</span>;
+
+<span class="ck">const</span> router = <span class="cf">Router</span>();
+
+router.<span class="cf">get</span>(<span class="cs">'/'</span>,     authMiddleware, ctl.getAll);
+router.<span class="cf">get</span>(<span class="cs">'/:id'</span>,  authMiddleware, ctl.getOne);
+router.<span class="cf">post</span>(<span class="cs">'/'</span>,    authMiddleware, <span class="cf">validateBody</span>(createUserSchema), ctl.create);
+router.<span class="cf">patch</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.update);
+router.<span class="cf">delete</span>(<span class="cs">'/:id'</span>,authMiddleware, ctl.remove);
+
+<span class="ck">export default</span> router;</pre></div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <div class="sec">
+    <div class="sec-title">Three essential middleware</div>
+    <div class="tabs-wrap" id="mw-tabs">
+      <div class="tab-bar">
+        <button class="tb on" data-tabs="mw-tabs" data-panel="mw-auth">Auth</button>
+        <button class="tb" data-tabs="mw-tabs" data-panel="mw-error">Error Handler</button>
+        <button class="tb" data-tabs="mw-tabs" data-panel="mw-config">Config Validator</button>
+      </div>
+      <div class="tp on" id="mw-auth">
+        <div class="cb"><div class="cb-head"><span class="cb-fn">middleware/auth.middleware.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> jwt <span class="ck">from</span> <span class="cs">'jsonwebtoken'</span>;
+<span class="ck">import</span> { config } <span class="ck">from</span> <span class="cs">'../config/env.js'</span>;
+
+<span class="ck">export const</span> authMiddleware = (req, res, next) => {
+  <span class="ck">const</span> header = req.headers.authorization;
+  <span class="ck">if</span> (!header?.startsWith(<span class="cs">'Bearer '</span>))
+    <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: { code: <span class="cs">'UNAUTHORIZED'</span> } });
+
+  <span class="ck">try</span> {
+    <span class="ck">const</span> token   = header.<span class="cf">split</span>(<span class="cs">' '</span>)[<span class="cn">1</span>];
+    <span class="ck">const</span> payload = jwt.<span class="cf">verify</span>(token, config.jwtSecret);
+    req.user = { id: payload.sub }; <span class="cm">// attach for controllers</span>
+    <span class="cf">next</span>();
+  } <span class="ck">catch</span> {
+    res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: { code: <span class="cs">'UNAUTHORIZED'</span> } });
+  }
+};</pre></div>
+      </div>
+      <div class="tp" id="mw-error">
+        <div class="cb"><div class="cb-head"><span class="cb-fn">middleware/error.middleware.js — last in server.js</span><span class="cb-lg">js</span></div><pre><span class="ck">const</span> statusMap = {
+  NOT_FOUND:<span class="cn">404</span>, FORBIDDEN:<span class="cn">403</span>, UNAUTHORIZED:<span class="cn">401</span>,
+  VALIDATION:<span class="cn">400</span>, CONFLICT:<span class="cn">409</span>
+};
+
+<span class="ck">export const</span> errorHandler = (err, req, res, next) => {
+  <span class="cm">// Full details → logs only, never to client</span>
+  logger.<span class="cf">error</span>({ err, url: req.url, userId: req.user?.id });
+
+  <span class="ck">const</span> status  = statusMap[err.message] ?? <span class="cn">500</span>;
+  <span class="ck">const</span> message = status === <span class="cn">500</span> && config.isProduction
+    ? <span class="cs">'Something went wrong.'</span>
+    : err.message;
+
+  res.<span class="cf">status</span>(status).<span class="cf">json</span>({ error: { message, status } });
+};
+
+<span class="cm">// server.js — after ALL routes</span>
+app.<span class="cf">use</span>(errorHandler);</pre></div>
+      </div>
+      <div class="tp" id="mw-config">
+        <div class="cb"><div class="cb-head"><span class="cb-fn">config/env.js — crash early if secret missing</span><span class="cb-lg">js</span></div><pre><span class="ck">const</span> required = [<span class="cs">'SUPABASE_URL'</span>, <span class="cs">'SUPABASE_SERVICE_KEY'</span>, <span class="cs">'JWT_SECRET'</span>];
+
+<span class="ck">for</span> (<span class="ck">const</span> key <span class="ck">of</span> required) {
+  <span class="ck">if</span> (!process.env[key]) {
+    <span class="cm">// Crash at startup with clear message
+    // Better than failing mysteriously 3 requests later</span>
+    <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">`Missing required env var: <span class="ck">${</span>key<span class="ck">}</span>`</span>);
+  }
+}
+
+<span class="ck">export const</span> config = {
+  supabaseUrl:  process.env.SUPABASE_URL,
+  supabaseKey:  process.env.SUPABASE_SERVICE_KEY,
+  jwtSecret:    process.env.JWT_SECRET,
+  port:         Number(process.env.PORT) || <span class="cn">3001</span>,
+  isProduction: process.env.NODE_ENV === <span class="cs">'production'</span>,
+};</pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ HOW TO ═══════ -->
+<div class="pg" id="pg-howto">
+  <div class="eyebrow">// template guide</div>
+  <h1 class="pg-title">How To <span class="hl">Guide</span></h1>
+  <p class="pg-intro">Practical answers to the three questions that come up every time you start a new feature with the template.</p>
+
+  <div class="tabs-wrap" id="ht-tabs">
+    <div class="tab-bar">
+      <button class="tb on" data-tabs="ht-tabs" data-panel="ht-resource">Add a Resource</button>
+      <button class="tb" data-tabs="ht-tabs" data-panel="ht-apivshook">API vs Hooks</button>
+      <button class="tb" data-tabs="ht-tabs" data-panel="ht-zustand">Zustand &amp; Auth</button>
+    </div>
+
+    <!-- ── ADD A RESOURCE ── -->
+    <div class="tp on" id="ht-resource">
+      <div class="sec-title" style="margin-bottom:6px">Adding a new resource — e.g. Posts</div>
+      <div class="sec-desc">8 steps. Always in this order — backend first, frontend second. Each step is one file.</div>
+
+      <div class="pipe">
+        <div class="ps">
+          <div class="pd bb tb2">1</div>
+          <div class="pb">
+            <div class="ptt tb2">DB — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">db/posts.queries.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.queries.js</code>. Change the table name. Change selected columns. This layer does nothing except talk to Supabase — no business rules.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">db/posts.queries.js</span><span class="cb-lg">js</span></div><pre><span class="cm">// 1. Change the import path name</span>
+<span class="cm">// 2. Change every 'examples' → 'posts'</span>
+<span class="cm">// 3. Change selected columns to match your posts table</span>
+
+<span class="ck">export const</span> <span class="cf">findAll</span> = <span class="ck">async</span> ({ limit = <span class="cn">20</span>, offset = <span class="cn">0</span> }) => {
+  <span class="ck">const</span> { data, error, count } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'posts'</span>)                          <span class="cm">// ← changed</span>
+    .<span class="cf">select</span>(<span class="cs">'id, title, body, user_id, created_at'</span>, { count: <span class="cs">'exact'</span> })
+    .<span class="cf">order</span>(<span class="cs">'created_at'</span>, { ascending: <span class="ck">false</span> })
+    .<span class="cf">range</span>(offset, offset + limit - <span class="cn">1</span>);
+  <span class="ck">if</span> (error) <span class="ck">throw</span> error;
+  <span class="ck">return</span> { data, count };
+};</pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd bp tp2">2</div>
+          <div class="pb">
+            <div class="ptt tp2">Service — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">services/posts.service.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.service.js</code>. Update the import to point at <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">posts.queries.js</code>. Add your business rules here — ownership checks, limits, derived logic.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">services/posts.service.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> * <span class="ck">as</span> postsQueries <span class="ck">from</span> <span class="cs">'../db/posts.queries.js'</span>; <span class="cm">// ← changed</span>
+
+<span class="ck">export const</span> <span class="cf">create</span> = <span class="ck">async</span> (userId, body) => {
+  <span class="cm">// Add your business rules:</span>
+  <span class="cm">// e.g. max 10 posts per user, title uniqueness, etc.</span>
+  <span class="ck">return</span> postsQueries.<span class="cf">insert</span>({ ...body, user_id: userId });
+};
+
+<span class="ck">export const</span> <span class="cf">update</span> = <span class="ck">async</span> (userId, id, updates) => {
+  <span class="ck">const</span> post = <span class="ck">await</span> postsQueries.<span class="cf">findById</span>(id);
+  <span class="ck">if</span> (!post)              <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'NOT_FOUND'</span>);
+  <span class="ck">if</span> (post.user_id !== userId) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'FORBIDDEN'</span>); <span class="cm">// ownership</span>
+  <span class="ck">return</span> postsQueries.<span class="cf">update</span>(id, updates);
+};</pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd bam tam">3</div>
+          <div class="pb">
+            <div class="ptt tam">Schema — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">schemas/post.schema.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.schema.js</code>. Define the exact shape of the request body for create and update. <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">stripUnknown: true</code> in the validator removes anything not in this schema.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">schemas/post.schema.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> Joi <span class="ck">from</span> <span class="cs">'joi'</span>;
+
+<span class="ck">export const</span> createPostSchema = Joi.<span class="cf">object</span>({
+  title: Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">1</span>).<span class="cf">max</span>(<span class="cn">200</span>).<span class="cf">trim</span>().<span class="cf">required</span>(),
+  body:  Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">1</span>).<span class="cf">max</span>(<span class="cn">10000</span>).<span class="cf">trim</span>().<span class="cf">required</span>(),
+  <span class="cm">// Add your fields here</span>
+});
+
+<span class="ck">export const</span> updatePostSchema = Joi.<span class="cf">object</span>({
+  title: Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">1</span>).<span class="cf">max</span>(<span class="cn">200</span>).<span class="cf">trim</span>(),
+  body:  Joi.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">1</span>).<span class="cf">max</span>(<span class="cn">10000</span>).<span class="cf">trim</span>(),
+}).<span class="cf">min</span>(<span class="cn">1</span>); <span class="cm">// at least one field required</span></pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd bg tg">4</div>
+          <div class="pb">
+            <div class="ptt tg">Controller — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">controllers/posts.controller.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.controller.js</code>. Update the import to point at <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">posts.service.js</code>. That's it — the controller code itself is identical. It always does: extract from req → call service → send res.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">controllers/posts.controller.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> * <span class="ck">as</span> postsService <span class="ck">from</span> <span class="cs">'../services/posts.service.js'</span>; <span class="cm">// ← only change</span>
+<span class="ck">import</span> { asyncHandler } <span class="ck">from</span> <span class="cs">'../utils/asyncHandler.js'</span>;
+
+<span class="ck">export const</span> create = <span class="cf">asyncHandler</span>(<span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> post = <span class="ck">await</span> postsService.<span class="cf">create</span>(req.user.id, req.body);
+  res.<span class="cf">status</span>(<span class="cn">201</span>).<span class="cf">json</span>({ data: post });
+});
+
+<span class="cm">// getAll, getById, update, remove — identical to example.controller.js</span></pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd bt tt">5</div>
+          <div class="pb">
+            <div class="ptt tt">Route — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">routes/posts.routes.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.routes.js</code>. Update the three imports: schema, controller. URLs stay the same — the mount point in server.js determines the prefix.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">routes/posts.routes.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> { createPostSchema, updatePostSchema } <span class="ck">from</span> <span class="cs">'../schemas/post.schema.js'</span>;
+<span class="ck">import</span> * <span class="ck">as</span> postsController <span class="ck">from</span> <span class="cs">'../controllers/posts.controller.js'</span>;
+
+<span class="cm">// Everything else is identical to example.routes.js</span>
+router.<span class="cf">get</span>(<span class="cs">'/'</span>,      authMiddleware, postsController.getAll);
+router.<span class="cf">post</span>(<span class="cs">'/'</span>,     authMiddleware, <span class="cf">validateBody</span>(createPostSchema), postsController.create);
+router.<span class="cf">patch</span>(<span class="cs">'/:id'</span>,  authMiddleware, <span class="cf">validateBody</span>(updatePostSchema), postsController.update);
+router.<span class="cf">delete</span>(<span class="cs">'/:id'</span>, authMiddleware, postsController.remove);</pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd br tr">6</div>
+          <div class="pb">
+            <div class="ptt tr">Mount — one line in <code style="font-family:'JetBrains Mono',monospace;font-size:12px">server.js</code></div>
+            <div class="pdd">Import your new route file and mount it. The string you pass to <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">app.use()</code> becomes the URL prefix — every route inside will be prefixed with <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">/api/posts</code>.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">server.js</span><span class="cb-lg">js</span></div><pre><span class="cm">// Add import at the top</span>
+<span class="ck">import</span> postsRoutes <span class="ck">from</span> <span class="cs">'./routes/posts.routes.js'</span>;
+
+<span class="cm">// Add mount below existing routes</span>
+app.<span class="cf">use</span>(<span class="cs">'/api/examples'</span>, exampleRoutes); <span class="cm">// existing</span>
+app.<span class="cf">use</span>(<span class="cs">'/api/posts'</span>, postsRoutes);      <span class="cm">// ← new line</span>
+
+<span class="cm">// That's it. Your backend now has:
+// GET/POST   /api/posts
+// GET/PATCH/DELETE  /api/posts/:id</span></pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd ba ta">7</div>
+          <div class="pb">
+            <div class="ptt ta">Frontend API — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">api/posts.api.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">example.api.js</code>. Change the URL paths from <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">/api/examples</code> to <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">/api/posts</code>. This is the only frontend file that knows the URL — the hook and component never do.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">api/posts.api.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> { apiClient } <span class="ck">from</span> <span class="cs">'./client'</span>;
+
+<span class="ck">export const</span> postsApi = {
+  getAll:  (page = <span class="cn">1</span>) => apiClient.<span class="cf">get</span>(<span class="cs">`/api/posts?page=${page}`</span>),
+  getById: (id)       => apiClient.<span class="cf">get</span>(<span class="cs">`/api/posts/${id}`</span>),
+  create:  (data)     => apiClient.<span class="cf">post</span>(<span class="cs">'/api/posts'</span>, data),
+  update:  (id, data) => apiClient.<span class="cf">patch</span>(<span class="cs">`/api/posts/${id}`</span>, data),
+  remove:  (id)       => apiClient.<span class="cf">delete</span>(<span class="cs">`/api/posts/${id}`</span>),
+};</pre></div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="pd bp tp2">8</div>
+          <div class="pb">
+            <div class="ptt tp2">Frontend Hooks — <code style="font-family:'JetBrains Mono',monospace;font-size:12px">hooks/usePosts.js</code></div>
+            <div class="pdd">Copy <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">useExample.js</code>. Change the import to <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">postsApi</code>, rename the query keys from <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">'examples'</code> to <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px">'posts'</code>. Components import from here — they never touch the api layer directly.</div>
+            <div class="cb"><div class="cb-head"><span class="cb-fn">hooks/usePosts.js</span><span class="cb-lg">js</span></div><pre><span class="ck">import</span> { useQuery, useMutation, useQueryClient } <span class="ck">from</span> <span class="cs">'@tanstack/react-query'</span>;
+<span class="ck">import</span> { postsApi } <span class="ck">from</span> <span class="cs">'../api/posts.api'</span>; <span class="cm">// ← changed</span>
+
+<span class="ck">export const</span> postKeys = {
+  all:    () => [<span class="cs">'posts'</span>],                         <span class="cm">// ← changed</span>
+  list:   (page, limit) => [<span class="cs">'posts'</span>, <span class="cs">'list'</span>, { page, limit }],
+  detail: (id) => [<span class="cs">'posts'</span>, <span class="cs">'detail'</span>, id],
+};
+
+<span class="ck">export const</span> <span class="cf">usePosts</span> = (page = <span class="cn">1</span>) => <span class="cf">useQuery</span>({
+  queryKey: postKeys.<span class="cf">list</span>(page, <span class="cn">20</span>),
+  queryFn:  () => postsApi.<span class="cf">getAll</span>(page),
+});
+
+<span class="ck">export const</span> <span class="cf">useCreatePost</span> = () => {
+  <span class="ck">const</span> qc = <span class="cf">useQueryClient</span>();
+  <span class="ck">return</span> <span class="cf">useMutation</span>({
+    mutationFn: postsApi.create,
+    onSuccess:  () => qc.<span class="cf">invalidateQueries</span>({ queryKey: postKeys.<span class="cf">all</span>() }),
+  });
+};
+
+<span class="cm">// useUpdatePost, useDeletePost — same pattern</span></pre></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout success" style="margin-top:8px">
+        <span class="c-ico">✅</span>
+        <div class="c-bod"><strong>Done.</strong> You now have full CRUD for posts — backend and frontend — with auth, validation, error handling, caching, and ownership checks all wired up automatically from the template.</div>
+      </div>
+    </div>
+
+    <!-- ── API VS HOOKS ── -->
+    <div class="tp" id="ht-apivshook">
+      <div class="sec-title" style="margin-bottom:6px">API layer vs Hooks — what's the difference?</div>
+      <div class="sec-desc">They look similar but have completely different jobs. One is transport. The other is state management.</div>
+
+      <div class="g2" style="margin-bottom:20px">
+        <div class="card" style="border-top:2px solid var(--blue)">
+          <div class="ct tb2">api/posts.api.js</div>
+          <div class="cb2">
+            <p style="margin-bottom:10px">Plain async functions. No React. Just the fetch call.</p>
+            <ul class="cl">
+              <li>Knows the URL and HTTP method</li>
+              <li>Attaches auth headers via apiClient</li>
+              <li>Returns raw data or throws on error</li>
+              <li>Can be called from anywhere — hooks, tests, utils</li>
+              <li>Has no opinion on loading, caching, or re-renders</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="border-top:2px solid var(--purple)">
+          <div class="ct tp2">hooks/usePosts.js</div>
+          <div class="cb2">
+            <p style="margin-bottom:10px">React hooks. Wraps the api layer with TanStack Query.</p>
+            <ul class="cl">
+              <li>Manages loading, error, and success state</li>
+              <li>Caches results — deduplicates requests</li>
+              <li>Triggers re-renders when data changes</li>
+              <li>Handles cache invalidation after mutations</li>
+              <li>Can only be called inside React components</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb"><div class="cb-head"><span class="cb-fn">The full call chain</span><span class="cb-lg">diagram</span></div><pre><span class="cm">// Component</span>
+<span class="ck">const</span> { data, isLoading } = <span class="cf">usePosts</span>();  <span class="cm">// ← hook</span>
+
+<span class="cm">// hooks/usePosts.js — calls the api layer</span>
+queryFn: () => postsApi.<span class="cf">getAll</span>(page)    <span class="cm">// ← api</span>
+
+<span class="cm">// api/posts.api.js — calls the base client</span>
+apiClient.<span class="cf">get</span>(<span class="cs">`/api/posts?page=${page}`</span>) <span class="cm">// ← client</span>
+
+<span class="cm">// api/client.js — calls fetch</span>
+<span class="cf">fetch</span>(<span class="cs">`${BASE}/api/posts?page=1`</span>, {      <span class="cm">// ← browser</span>
+  headers: { Authorization: <span class="cs">`Bearer ${token}`</span> }
+})</pre></div>
+
+      <div class="callout info" style="margin-top:16px">
+        <span class="c-ico">💡</span>
+        <div class="c-bod"><strong>Why separate them?</strong> Hooks can only run inside React components. If you ever need to call your API outside a component — a utility function, a test, server-side — you import the api layer directly. The hook is unavailable there.</div>
+      </div>
+
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin:24px 0 10px">When each reason to change</h3>
+      <table class="tbl">
+        <tr><th>If this changes</th><th>Only touch this file</th></tr>
+        <tr><td>API URL changes (<code style="font-family:'JetBrains Mono',monospace;font-size:11px">/v2/posts</code>)</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/posts.api.js</code></td></tr>
+        <tr><td>Auth header format changes</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/client.js</code></td></tr>
+        <tr><td>Cache duration needs adjusting</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">hooks/usePosts.js</code></td></tr>
+        <tr><td>Need to invalidate more queries on create</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">hooks/usePosts.js</code></td></tr>
+        <tr><td>Component needs loading state</td><td>The component — reads <code style="font-family:'JetBrains Mono',monospace;font-size:11px">isLoading</code> from hook</td></tr>
+      </table>
+    </div>
+
+    <!-- ── ZUSTAND & AUTH ── -->
+    <div class="tp" id="ht-zustand">
+      <div class="sec-title" style="margin-bottom:6px">Zustand &amp; Auth — how it all connects</div>
+      <div class="sec-desc">Supabase handles auth. Zustand stores the result. Every other part of the app reads from the store.</div>
+
+      <div class="cb"><div class="cb-head"><span class="cb-fn">The auth flow — start to finish</span><span class="cb-lg">diagram</span></div><pre><span class="cm">1. App loads</span>
+   AuthProvider calls supabase.auth.<span class="cf">getSession</span>()
+   → session exists? → <span class="cf">setSession</span>(session) → Zustand updates
+   → no session?    → <span class="cf">setInitialized</span>()   → ProtectedRoute redirects to /login
+
+<span class="cm">2. User logs in</span>
+   LoginPage calls <span class="cf">useAuth</span>().<span class="cf">signIn</span>({ email, password })
+   → supabase.auth.<span class="cf">signInWithPassword</span>()
+   → Supabase verifies credentials, returns session
+   → onAuthStateChange fires → AuthProvider calls <span class="cf">setSession</span>()
+   → Zustand updates: user ✓, token ✓
+   → ProtectedRoute sees user → renders dashboard
+
+<span class="cm">3. Component needs the user</span>
+   <span class="ck">const</span> user = <span class="cf">useAuthStore</span>(s => s.user);  <span class="cm">// reads from Zustand</span>
+
+<span class="cm">4. API call needs the token</span>
+   <span class="cm">// api/client.js — outside React, reads Zustand directly</span>
+   <span class="ck">const</span> token = useAuthStore.<span class="cf">getState</span>().token;
+   <span class="cm">// Attached as: Authorization: Bearer &lt;token&gt;</span>
+   <span class="cm">// Node.js middleware verifies it with supabase.auth.getUser(token)</span>
+
+<span class="cm">5. User logs out</span>
+   <span class="cf">useAuth</span>().<span class="cf">signOut</span>() → supabase.auth.<span class="cf">signOut</span>()
+   → onAuthStateChange fires with null session
+   → Zustand clears: user null, token null
+   → ProtectedRoute redirects to /login</pre></div>
+
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin:24px 0 10px">Is Zustand necessary?</h3>
+      <div class="card">
+        <div class="cb2">
+          <p style="margin-bottom:10px">No — React Context API would work too. Zustand is used here for two specific reasons:</p>
+          <ul class="cl">
+            <li><strong>Reading state outside React</strong> — <code style="font-family:'JetBrains Mono',monospace;font-size:11px">useAuthStore.getState().token</code> in <code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/client.js</code> works outside a component. Context can't do this.</li>
+            <li><strong>Future-proofing</strong> — as your app grows (WebSockets, complex UI state) Zustand scales cleanly. Context re-renders every consumer on any change.</li>
+          </ul>
+          <p style="margin-top:10px;font-size:13px;color:var(--text2)">If you replaced Zustand with Context, <code style="font-family:'JetBrains Mono',monospace;font-size:11px">api/client.js</code> would need a different way to get the token — e.g. reading from localStorage directly. Both approaches work.</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin:24px 0 10px">What lives where</h3>
+      <table class="tbl">
+        <tr><th>State</th><th>Where</th><th>Why</th></tr>
+        <tr><td>Logged-in user, token</td><td>Zustand <code style="font-family:'JetBrains Mono',monospace;font-size:11px">auth.store.js</code></td><td>Needed outside React (api/client.js)</td></tr>
+        <tr><td>Toasts, sidebar open</td><td>Zustand <code style="font-family:'JetBrains Mono',monospace;font-size:11px">ui.store.js</code></td><td>Shared across many components</td></tr>
+        <tr><td>Modal open/closed</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">useState</code> in component</td><td>Local — nothing else cares</td></tr>
+        <tr><td>Users, posts, products</td><td>TanStack Query</td><td>Server data — async, cacheable</td></tr>
+        <tr><td>Form input values</td><td><code style="font-family:'JetBrains Mono',monospace;font-size:11px">useState</code> in form component</td><td>Local, ephemeral</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ─── STEPPER DATA ───────────────────────────────────────────────────
+const socSteps = [
+  { lbl:'routes/users.routes.js — Layer 1 of 4', ttl:'Route — URL mapping only',
+    dsc:'Route files do ONE thing: map URL + method to a controller. Zero logic. If you find if/else in a route file, move it to the service.',
+    fn:'routes/users.routes.js',
+    code:`<span class="ck">import</span> { Router } <span class="ck">from</span> <span class="cs">'express'</span>;
+<span class="ck">import</span> { authMiddleware } <span class="ck">from</span> <span class="cs">'../middleware/auth.middleware.js'</span>;
+<span class="ck">import</span> * <span class="ck">as</span> ctl <span class="ck">from</span> <span class="cs">'../controllers/users.controller.js'</span>;
+
+<span class="ck">const</span> router = <span class="cf">Router</span>();
+
+<span class="cm">// This is ALL a route file does:</span>
+router.<span class="cf">get</span>(<span class="cs">'/'</span>, authMiddleware, ctl.getAll);
+router.<span class="cf">post</span>(<span class="cs">'/'</span>, authMiddleware, ctl.create);
+router.<span class="cf">patch</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.update);
+router.<span class="cf">delete</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.remove);
+
+<span class="ck">export default</span> router;`},
+  { lbl:'controllers/users.controller.js — Layer 2 of 4', ttl:'Controller — translate HTTP to service calls',
+    dsc:'Controllers bridge HTTP and business logic. Extract from req, call a service, send res. Never contain business rules themselves. 5–15 lines per function max.',
+    fn:'controllers/users.controller.js',
+    code:`<span class="ck">import</span> * <span class="ck">as</span> usersService <span class="ck">from</span> <span class="cs">'../services/users.service.js'</span>;
+<span class="ck">import</span> { asyncHandler } <span class="ck">from</span> <span class="cs">'../utils/asyncHandler.js'</span>;
+
+<span class="ck">export const</span> getAll = <span class="cf">asyncHandler</span>(<span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> { page = <span class="cn">1</span>, limit = <span class="cn">20</span> } = req.query;
+  <span class="ck">const</span> result = <span class="ck">await</span> usersService.<span class="cf">getAllUsers</span>({
+    page: <span class="cf">Number</span>(page),
+    limit: <span class="cf">Number</span>(limit),
+    requestingUserId: req.user.id, <span class="cm">// from authMiddleware</span>
+  });
+  res.<span class="cf">status</span>(<span class="cn">200</span>).<span class="cf">json</span>(result);
+  <span class="cm">// errors bubble automatically via asyncHandler → next(err)</span>
+});`},
+  { lbl:'services/users.service.js — Layer 3 of 4', ttl:'Service — business logic (no HTTP knowledge)',
+    dsc:'Services know nothing about HTTP — no req, no res. Plain arguments in, plain data out. This is where rules live. Easy to unit test because there\'s zero HTTP involved.',
+    fn:'services/users.service.js',
+    code:`<span class="ck">import</span> * <span class="ck">as</span> usersQueries <span class="ck">from</span> <span class="cs">'../db/users.queries.js'</span>;
+
+<span class="ck">export const</span> <span class="cf">getAllUsers</span> = <span class="ck">async</span> ({ page, limit, requestingUserId }) => {
+  <span class="cm">// Business rule: only admins can list all users</span>
+  <span class="ck">const</span> requester = <span class="ck">await</span> usersQueries.<span class="cf">findById</span>(requestingUserId);
+  <span class="ck">if</span> (requester.role !== <span class="cs">'admin'</span>) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'FORBIDDEN'</span>);
+
+  <span class="cm">// Business rule: max 100 per page</span>
+  <span class="ck">const</span> safeLimit = Math.<span class="cf">min</span>(limit, <span class="cn">100</span>);
+  <span class="ck">const</span> offset = (page - <span class="cn">1</span>) * safeLimit;
+
+  <span class="ck">const</span> [users, total] = <span class="ck">await</span> Promise.<span class="cf">all</span>([
+    usersQueries.<span class="cf">findAll</span>({ limit: safeLimit, offset }),
+    usersQueries.<span class="cf">count</span>(),
+  ]);
+  <span class="ck">return</span> { data: users, meta: { total, page, limit: safeLimit } };
+};`},
+  { lbl:'db/users.queries.js — Layer 4 of 4', ttl:'DB Layer — Supabase calls only',
+    dsc:'Pure data access. No business logic. If you swap Supabase for another database, this is the ONLY layer you change. Nothing else needs touching.',
+    fn:'db/users.queries.js',
+    code:`<span class="ck">import</span> { supabase } <span class="ck">from</span> <span class="cs">'./supabase.js'</span>;
+
+<span class="ck">export const</span> <span class="cf">findAll</span> = <span class="ck">async</span> ({ limit, offset }) => {
+  <span class="ck">const</span> { data, error } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'users'</span>)
+    .<span class="cf">select</span>(<span class="cs">'id, name, email, role, created_at'</span>) <span class="cm">// explicit columns</span>
+    .<span class="cf">range</span>(offset, offset + limit - <span class="cn">1</span>)
+    .<span class="cf">order</span>(<span class="cs">'created_at'</span>, { ascending: <span class="ck">false</span> });
+  <span class="ck">if</span> (error) <span class="ck">throw</span> error;
+  <span class="ck">return</span> data;
+};
+
+<span class="ck">export const</span> <span class="cf">findById</span> = <span class="ck">async</span> (id) => {
+  <span class="ck">const</span> { data, error } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'users'</span>)
+    .<span class="cf">select</span>(<span class="cs">'id, name, email, role'</span>)
+    .<span class="cf">eq</span>(<span class="cs">'id'</span>, id)
+    .<span class="cf">single</span>();
+  <span class="ck">if</span> (error) <span class="ck">throw</span> error;
+  <span class="ck">return</span> data;
+};`}
+];
+
+const beSteps = [
+  { lbl:'routes/users.routes.js', ttl:'Route — URL definitions only',
+    dsc:'Zero logic. Maps URL + method to controller. If you find business logic in a route file, move it to the service.',
+    fn:'routes/users.routes.js',
+    code:`<span class="ck">import</span> { Router } <span class="ck">from</span> <span class="cs">'express'</span>;
+<span class="ck">import</span> { authMiddleware } <span class="ck">from</span> <span class="cs">'../middleware/auth.middleware.js'</span>;
+<span class="ck">import</span> { validateBody } <span class="ck">from</span> <span class="cs">'../middleware/validate.middleware.js'</span>;
+<span class="ck">import</span> { createUserSchema } <span class="ck">from</span> <span class="cs">'../schemas/user.schema.js'</span>;
+<span class="ck">import</span> * <span class="ck">as</span> ctl <span class="ck">from</span> <span class="cs">'../controllers/users.controller.js'</span>;
+
+<span class="ck">const</span> router = <span class="cf">Router</span>();
+
+router.<span class="cf">get</span>(<span class="cs">'/'</span>,      authMiddleware, ctl.getAll);
+router.<span class="cf">get</span>(<span class="cs">'/:id'</span>,   authMiddleware, ctl.getOne);
+router.<span class="cf">post</span>(<span class="cs">'/'</span>,     authMiddleware, <span class="cf">validateBody</span>(createUserSchema), ctl.create);
+router.<span class="cf">patch</span>(<span class="cs">'/:id'</span>,  authMiddleware, ctl.update);
+router.<span class="cf">delete</span>(<span class="cs">'/:id'</span>, authMiddleware, ctl.remove);
+
+<span class="ck">export default</span> router;`},
+  { lbl:'controllers/users.controller.js', ttl:'Controller — req → service → res',
+    dsc:'The only layer that knows about req and res. Extracts inputs, delegates to service, sends result. If a controller exceeds 20 lines, logic is leaking from the service layer.',
+    fn:'controllers/users.controller.js',
+    code:`<span class="ck">import</span> * <span class="ck">as</span> usersService <span class="ck">from</span> <span class="cs">'../services/users.service.js'</span>;
+<span class="ck">import</span> { asyncHandler } <span class="ck">from</span> <span class="cs">'../utils/asyncHandler.js'</span>;
+
+<span class="ck">export const</span> getAll = <span class="cf">asyncHandler</span>(<span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> { page = <span class="cn">1</span>, limit = <span class="cn">20</span> } = req.query;
+  <span class="ck">const</span> result = <span class="ck">await</span> usersService.<span class="cf">getAllUsers</span>({
+    page: <span class="cf">Number</span>(page), limit: <span class="cf">Number</span>(limit),
+    requestingUserId: req.user.id,
+  });
+  res.<span class="cf">status</span>(<span class="cn">200</span>).<span class="cf">json</span>(result);
+});
+
+<span class="ck">export const</span> create = <span class="cf">asyncHandler</span>(<span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> user = <span class="ck">await</span> usersService.<span class="cf">createUser</span>(req.body);
+  res.<span class="cf">status</span>(<span class="cn">201</span>).<span class="cf">json</span>({ data: user });
+});`},
+  { lbl:'services/users.service.js', ttl:'Service — the brain of your app',
+    dsc:'All business rules live here. No req, no res, no status codes. Just plain functions. This is the layer you unit test most aggressively.',
+    fn:'services/users.service.js',
+    code:`<span class="ck">import</span> * <span class="ck">as</span> usersQueries <span class="ck">from</span> <span class="cs">'../db/users.queries.js'</span>;
+<span class="ck">import</span> bcrypt <span class="ck">from</span> <span class="cs">'bcrypt'</span>;
+
+<span class="ck">export const</span> <span class="cf">createUser</span> = <span class="ck">async</span> ({ name, email, password }) => {
+  <span class="cm">// Business rule: email must be unique</span>
+  <span class="ck">const</span> existing = <span class="ck">await</span> usersQueries.<span class="cf">findByEmail</span>(email);
+  <span class="ck">if</span> (existing) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'CONFLICT'</span>);
+
+  <span class="cm">// Business rule: hash password before storing</span>
+  <span class="ck">const</span> password_hash = <span class="ck">await</span> bcrypt.<span class="cf">hash</span>(password, <span class="cn">12</span>);
+
+  <span class="ck">return</span> usersQueries.<span class="cf">insert</span>({ name, email, password_hash });
+};`},
+  { lbl:'db/users.queries.js', ttl:'DB Layer — Supabase only',
+    dsc:'Pure data access. No business logic. If you add role checks here, move them to the service. This layer is what you replace if you ever switch databases.',
+    fn:'db/users.queries.js',
+    code:`<span class="ck">import</span> { supabase } <span class="ck">from</span> <span class="cs">'./supabase.js'</span>;
+
+<span class="ck">export const</span> <span class="cf">insert</span> = <span class="ck">async</span> (userData) => {
+  <span class="ck">const</span> { data, error } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'users'</span>)
+    .<span class="cf">insert</span>(userData)
+    .<span class="cf">select</span>(<span class="cs">'id, name, email, role, created_at'</span>)
+    .<span class="cf">single</span>();
+  <span class="ck">if</span> (error) <span class="ck">throw</span> error;
+  <span class="ck">return</span> data;
+};
+
+<span class="ck">export const</span> <span class="cf">findByEmail</span> = <span class="ck">async</span> (email) => {
+  <span class="ck">const</span> { data } = <span class="ck">await</span> supabase
+    .<span class="cf">from</span>(<span class="cs">'users'</span>)
+    .<span class="cf">select</span>(<span class="cs">'id, email'</span>)
+    .<span class="cf">eq</span>(<span class="cs">'email'</span>, email)
+    .<span class="cf">maybeSingle</span>(); <span class="cm">// null if not found — no error thrown</span>
+  <span class="ck">return</span> data;
+};`}
+];
+
+const tsqSteps = [
+  { lbl:'Reading data', ttl:'useQuery — fetch and cache automatically',
+    dsc:'Two components calling the same queryKey share one cached result. Only one network request fires. Replaces the useState + useEffect + loading + error pattern entirely.',
+    fn:'hooks/useUsers.js',
+    code:`<span class="ck">import</span> { useQuery } <span class="ck">from</span> <span class="cs">'@tanstack/react-query'</span>;
+
+<span class="ck">export const</span> <span class="cf">useUsers</span> = (page = <span class="cn">1</span>) => {
+  <span class="ck">return</span> <span class="cf">useQuery</span>({
+    queryKey: [<span class="cs">'users'</span>, page],      <span class="cm">// cache key — unique per page</span>
+    queryFn:  () => <span class="cf">fetch</span>(<span class="cs">\`/api/users?page=\${page}\`</span>).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+    staleTime: <span class="cn">1000</span> * <span class="cn">60</span> * <span class="cn">5</span>,        <span class="cm">// fresh 5 min — no refetch</span>
+    retry:     <span class="cn">3</span>,                     <span class="cm">// auto-retry on failure</span>
+    refetchOnWindowFocus: <span class="ck">true</span>,
+  });
+};
+
+<span class="cm">// Component — zero fetching/loading/error boilerplate</span>
+<span class="ck">const</span> <span class="cf">UsersList</span> = () => {
+  <span class="ck">const</span> { data, isLoading, error } = <span class="cf">useUsers</span>();
+  <span class="ck">if</span> (isLoading) <span class="ck">return</span> &lt;Spinner /&gt;;
+  <span class="ck">if</span> (error)     <span class="ck">return</span> &lt;p&gt;{error.message}&lt;/p&gt;;
+  <span class="ck">return</span> &lt;ul&gt;{data.data.<span class="cf">map</span>(u => &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+};`},
+  { lbl:'Writing data', ttl:'useMutation — create, update, delete',
+    dsc:'useMutation handles write operations. isPending disables your submit button. onSuccess lets you invalidate the cache so lists refetch automatically.',
+    fn:'hooks/useCreateUser.js',
+    code:`<span class="ck">import</span> { useMutation, useQueryClient } <span class="ck">from</span> <span class="cs">'@tanstack/react-query'</span>;
+
+<span class="ck">export const</span> <span class="cf">useCreateUser</span> = () => {
+  <span class="ck">const</span> queryClient = <span class="cf">useQueryClient</span>();
+
+  <span class="ck">return</span> <span class="cf">useMutation</span>({
+    mutationFn: (userData) =>
+      <span class="cf">fetch</span>(<span class="cs">'/api/users'</span>, {
+        method: <span class="cs">'POST'</span>,
+        headers: { <span class="cs">'Content-Type'</span>: <span class="cs">'application/json'</span> },
+        body: JSON.<span class="cf">stringify</span>(userData),
+      }).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+
+    onSuccess: () => {
+      <span class="cm">// Invalidate → triggers automatic refetch of users list</span>
+      queryClient.<span class="cf">invalidateQueries</span>({ queryKey: [<span class="cs">'users'</span>] });
+    },
+  });
+};
+
+<span class="cm">// In component:</span>
+<span class="ck">const</span> { mutate, isPending, error } = <span class="cf">useCreateUser</span>();
+&lt;button disabled={isPending} onClick={() => <span class="cf">mutate</span>(formData)}&gt;
+  {isPending ? <span class="cs">'Saving...'</span> : <span class="cs">'Create'</span>}
+&lt;/button&gt;`},
+  { lbl:'Cache management', ttl:'invalidateQueries — keeping data fresh',
+    dsc:'After mutation succeeds, tell TanStack Query which cache entries are stale. It refetches automatically. You never manually merge arrays or call setUsers([...users, newUser]).',
+    fn:'Cache invalidation patterns',
+    code:`<span class="ck">const</span> queryClient = <span class="cf">useQueryClient</span>();
+
+<span class="cm">// After creating a user → invalidate the whole users list</span>
+queryClient.<span class="cf">invalidateQueries</span>({ queryKey: [<span class="cs">'users'</span>] });
+
+<span class="cm">// After updating one user → invalidate just that user</span>
+queryClient.<span class="cf">invalidateQueries</span>({ queryKey: [<span class="cs">'users'</span>, userId] });
+
+<span class="cm">// The server is always the source of truth.
+// Never manually update React state after a write.
+// Invalidate → let the query refetch fresh data.
+
+// After DELETE:
+onSuccess: () => {
+  queryClient.invalidateQueries({ queryKey: ['users'] });
+  // List refetches → deleted user disappears automatically
+}</span>`},
+  { lbl:'API layer', ttl:'api/ folder — centralise all fetch calls',
+    dsc:'All fetch() calls live in one folder. When your API URL or auth header changes, you change it in one place. Hooks import from here — they never call fetch() directly.',
+    fn:'api/users.api.js',
+    code:`<span class="ck">const</span> BASE = import.meta.env.VITE_API_URL;
+<span class="ck">const</span> <span class="cf">getToken</span> = () => localStorage.<span class="cf">getItem</span>(<span class="cs">'token'</span>);
+<span class="ck">const</span> <span class="cf">authHeaders</span> = () => ({
+  <span class="cs">'Authorization'</span>: <span class="cs">\`Bearer \${<span class="cf">getToken</span>()}\`</span>,
+  <span class="cs">'Content-Type'</span>: <span class="cs">'application/json'</span>,
+});
+
+<span class="ck">export const</span> usersApi = {
+  <span class="cf">getAll</span>: (page = <span class="cn">1</span>) =>
+    <span class="cf">fetch</span>(<span class="cs">\`\${BASE}/api/users?page=\${page}\`</span>, { headers: <span class="cf">authHeaders</span>() })
+      .<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+
+  <span class="cf">create</span>: (data) =>
+    <span class="cf">fetch</span>(<span class="cs">\`\${BASE}/api/users\`</span>, {
+      method: <span class="cs">'POST'</span>, headers: <span class="cf">authHeaders</span>(),
+      body: JSON.<span class="cf">stringify</span>(data),
+    }).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+
+  <span class="cf">remove</span>: (id) =>
+    <span class="cf">fetch</span>(<span class="cs">\`\${BASE}/api/users/\${id}\`</span>, {
+      method: <span class="cs">'DELETE'</span>, headers: <span class="cf">authHeaders</span>(),
+    }).<span class="cf">then</span>(r => r.<span class="cf">json</span>()),
+};`}
+];
+
+// ─── STEPPER ENGINE ─────────────────────────────────────────────────
+function renderStep(key, idx) {
+  const maps = { soc: socSteps, be: beSteps, tsq: tsqSteps };
+  const steps = maps[key];
+  if (!steps || !steps[idx]) return;
+  const s = steps[idx];
+  const set = (id, val, html) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (html) el.innerHTML = val; else el.textContent = val;
+  };
+  set(key+'-lbl', s.lbl);
+  set(key+'-ttl', s.ttl);
+  set(key+'-dsc', s.dsc);
+  if (document.getElementById(key+'-fn'))   set(key+'-fn', s.fn);
+  if (document.getElementById(key+'-code')) set(key+'-code', s.code, true);
+
+  // update buttons
+  const bar = document.getElementById(key+'-bar');
+  if (bar) bar.querySelectorAll('.sb2').forEach((b,i) => b.classList.toggle('on', i===idx));
+}
+
+// ─── TAB ENGINE ─────────────────────────────────────────────────────
+function switchTab(wrapId, panelId) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return;
+  // hide all panels inside this wrap
+  wrap.querySelectorAll('.tp').forEach(p => p.classList.remove('on'));
+  // show target
+  const target = document.getElementById(panelId);
+  if (target) target.classList.add('on');
+  // update buttons — find the tab-bar sibling of the wrap
+  const bar = wrap.querySelector('.tab-bar');
+  if (bar) {
+    bar.querySelectorAll('.tb').forEach(b => {
+      b.classList.toggle('on', b.dataset.panel === panelId);
+    });
+  }
+}
+
+// ─── PAGE NAVIGATION ────────────────────────────────────────────────
+function showPage(pageId) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
+  document.querySelectorAll('.ns').forEach(n => n.classList.remove('on'));
+  const page = document.getElementById('pg-' + pageId);
+  const nav  = document.querySelector('.ni[data-page="'+pageId+'"]');
+  if (page) page.classList.add('on');
+  if (nav)  nav.classList.add('on');
+  document.getElementById('main').scrollTo(0, 0);
+}
+
+// ─── EVENT DELEGATION — one listener handles everything ─────────────
+document.addEventListener('click', function(e) {
+  const t = e.target.closest('[data-page],[data-step],[data-tabs],[data-panel]');
+  if (!t) return;
+
+  // NAV / CARD — navigate to page
+  if (t.dataset.page && !t.dataset.step && !t.dataset.tabs) {
+    showPage(t.dataset.page);
+    // if nav sub-item, also switch a tab
+    if (t.dataset.tab && t.dataset.panel) {
+      switchTab(t.dataset.tab, t.dataset.panel);
+    }
+    return;
+  }
+
+  // STEP BUTTON
+  if (t.dataset.step !== undefined && t.dataset.idx !== undefined) {
+    renderStep(t.dataset.step, parseInt(t.dataset.idx));
+    return;
+  }
+
+  // TAB BUTTON
+  if (t.dataset.tabs && t.dataset.panel) {
+    switchTab(t.dataset.tabs, t.dataset.panel);
+    return;
+  }
+});
+
+// init all steppers
+renderStep('soc', 0);
+renderStep('be',  0);
+renderStep('tsq', 0);
+</script>
+</body>
+</html>
