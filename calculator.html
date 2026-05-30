@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spencer — Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .calculator {
+      background: #16213e;
+      border-radius: 24px;
+      padding: 24px;
+      width: 320px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .brand {
+      text-align: center;
+      color: #e94560;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .display {
+      background: #0f3460;
+      border-radius: 14px;
+      padding: 20px 20px 14px;
+      margin-bottom: 20px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .expression {
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      min-height: 18px;
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .current {
+      color: #ffffff;
+      font-size: 42px;
+      font-weight: 300;
+      word-break: break-all;
+      text-align: right;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      height: 64px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
+      user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.93);
+    }
+
+    .btn-func {
+      background: #1a4a7a;
+      color: #7ec8e3;
+    }
+
+    .btn-op {
+      background: #e94560;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(233,69,96,0.35);
+    }
+
+    .btn-num {
+      background: #1e3a5f;
+      color: #fff;
+    }
+
+    .btn-eq {
+      background: #e94560;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.5);
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    button:hover {
+      filter: brightness(1.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="brand">Spencer</div>
+
+    <div class="display">
+      <div class="expression" id="expression"></div>
+      <div class="current" id="current">0</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-func" onclick="clearAll()">AC</button>
+      <button class="btn-func" onclick="toggleSign()">+/−</button>
+      <button class="btn-func" onclick="percent()">%</button>
+      <button class="btn-op"   onclick="setOp('/')">÷</button>
+
+      <button class="btn-num"  onclick="digit('7')">7</button>
+      <button class="btn-num"  onclick="digit('8')">8</button>
+      <button class="btn-num"  onclick="digit('9')">9</button>
+      <button class="btn-op"   onclick="setOp('*')">×</button>
+
+      <button class="btn-num"  onclick="digit('4')">4</button>
+      <button class="btn-num"  onclick="digit('5')">5</button>
+      <button class="btn-num"  onclick="digit('6')">6</button>
+      <button class="btn-op"   onclick="setOp('-')">−</button>
+
+      <button class="btn-num"  onclick="digit('1')">1</button>
+      <button class="btn-num"  onclick="digit('2')">2</button>
+      <button class="btn-num"  onclick="digit('3')">3</button>
+      <button class="btn-op"   onclick="setOp('+')">+</button>
+
+      <button class="btn-num btn-zero" onclick="digit('0')">0</button>
+      <button class="btn-num"  onclick="dot()">.</button>
+      <button class="btn-eq"   onclick="equals()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let current = '0';
+    let prev = null;
+    let op = null;
+    let fresh = false;
+
+    const $cur  = document.getElementById('current');
+    const $expr = document.getElementById('expression');
+
+    function render() {
+      $cur.textContent  = current;
+      $expr.textContent = prev != null ? `${prev} ${opSymbol(op)}` : '';
+    }
+
+    function opSymbol(o) {
+      return { '+':'+', '-':'−', '*':'×', '/':'÷' }[o] || o;
+    }
+
+    function digit(d) {
+      if (fresh) { current = d; fresh = false; }
+      else current = current === '0' ? d : current + d;
+      render();
+    }
+
+    function dot() {
+      if (fresh) { current = '0.'; fresh = false; }
+      else if (!current.includes('.')) current += '.';
+      render();
+    }
+
+    function clearAll() {
+      current = '0'; prev = null; op = null; fresh = false;
+      render();
+    }
+
+    function toggleSign() {
+      current = String(parseFloat(current) * -1);
+      render();
+    }
+
+    function percent() {
+      current = String(parseFloat(current) / 100);
+      render();
+    }
+
+    function setOp(o) {
+      if (op && !fresh) calculate();
+      prev = current;
+      op = o;
+      fresh = true;
+      render();
+    }
+
+    function calculate() {
+      if (op == null || prev == null) return;
+      const a = parseFloat(prev), b = parseFloat(current);
+      let result;
+      if      (op === '+') result = a + b;
+      else if (op === '-') result = a - b;
+      else if (op === '*') result = a * b;
+      else if (op === '/') result = b === 0 ? 'Error' : a / b;
+      current = String(result);
+      op = null; prev = null; fresh = true;
+      render();
+    }
+
+    function equals() {
+      calculate();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') digit(e.key);
+      else if (e.key === '.')  dot();
+      else if (e.key === '+')  setOp('+');
+      else if (e.key === '-')  setOp('-');
+      else if (e.key === '*')  setOp('*');
+      else if (e.key === '/')  { e.preventDefault(); setOp('/'); }
+      else if (e.key === 'Enter' || e.key === '=') equals();
+      else if (e.key === 'Escape') clearAll();
+      else if (e.key === '%') percent();
+      else if (e.key === 'Backspace') {
+        current = current.length > 1 ? current.slice(0, -1) : '0';
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

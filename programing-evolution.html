@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Evolution of Programming Languages</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050508;
+    --grid: rgba(255,255,255,0.05);
+    --accent-1: #e8e0ff;
+    --accent-2: #7f6cfa;
+    --accent-3: #ff6b6b;
+    --accent-4: #4ecdc4;
+    --text-muted: rgba(255,255,255,0.72);
+    --text-dim: rgba(255,255,255,0.92);
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: #fff;
+    font-family: var(--display);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .poster {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+
+  .header {
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .header-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .header h1 span {
+    color: var(--accent-2);
+  }
+
+  .header-sub {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .header-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-2), transparent);
+    margin-top: 32px;
+    opacity: 0.4;
+  }
+
+  .eras {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .era {
+    display: grid;
+    grid-template-columns: 80px 1px 1fr;
+    gap: 0 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    cursor: default;
+    transition: background 0.2s;
+  }
+
+  .era:last-child { border-bottom: none; }
+
+  .era:hover {
+    background: rgba(127,108,250,0.04);
+    border-radius: 8px;
+  }
+
+  .era-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    padding-top: 4px;
+    text-align: right;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  .era-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .era-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .era-line {
+    flex: 1;
+    width: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 6px;
+  }
+
+  .era:last-child .era-line { display: none; }
+
+  .era-body { padding-left: 0; }
+
+  .era-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .era-desc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #fff;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    max-width: 520px;
+  }
+
+  .era-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .lang-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid;
+    letter-spacing: 0.05em;
+  }
+
+  .era-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.06);
+    border-left: 2px solid;
+    border-radius: 0 4px 4px 0;
+    color: rgba(255,255,255,0.95);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .era-distance {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+
+  .era-distance span {
+    opacity: 1;
+  }
+
+  .level-track {
+    margin-top: 10px;
+    height: 3px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 2px;
+    max-width: 300px;
+    overflow: hidden;
+  }
+
+  .level-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .era {
+    animation: fadeSlideIn 0.5s ease both;
+  }
+
+  .era:nth-child(1) { animation-delay: 0.05s; }
+  .era:nth-child(2) { animation-delay: 0.10s; }
+  .era:nth-child(3) { animation-delay: 0.15s; }
+  .era:nth-child(4) { animation-delay: 0.20s; }
+  .era:nth-child(5) { animation-delay: 0.25s; }
+  .era:nth-child(6) { animation-delay: 0.30s; }
+  .era:nth-child(7) { animation-delay: 0.35s; }
+  .era:nth-child(8) { animation-delay: 0.40s; }
+  .era:nth-child(9) { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="header-label">// A visual history · 1940s → now</div>
+    <h1>From bits<br>to <span>vibes</span></h1>
+    <p class="header-sub">How programming languages evolved from raw machine instructions to plain English — and what it means that anyone can now build software just by talking.</p>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="eras" id="eras"></div>
+
+  <div class="footer">
+    <div>
+      <div class="footer-label">Abstraction level</div>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+        <span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.25)">Machine</span>
+        <div style="width:120px;height:3px;background:linear-gradient(90deg,rgba(255,255,255,0.1),#7f6cfa);border-radius:2px;"></div>
+        <span style="font-family:var(--mono);font-size:10px;color:#7f6cfa">Human</span>
+      </div>
+    </div>
+    <div class="footer-note">
+      Each era = a new layer of abstraction<br>
+      stripping away machine complexity
+    </div>
+  </div>
+
+</div>
+
+<script>
+const eras = [
+  {
+    year: "1940s\n–50s",
+    name: "Machine code",
+    color: "#888780",
+    tagBg: "rgba(136,135,128,0.12)",
+    tagBorder: "rgba(136,135,128,0.3)",
+    tagColor: "#888780",
+    level: 3,
+    langs: ["Binary", "Hex opcodes"],
+    desc: "Humans write the CPU's native tongue — raw 1s and 0s. Every bit maps directly to a transistor state. Zero abstraction. You are the machine.",
+    code: `10110000 01100001  ; move value into register
+11100010 11111110  ; loop instruction`,
+    distance: "Human distance → zero. You ARE the computer.",
+  },
+  {
+    year: "1950s",
+    name: "Assembly",
+    color: "#B4B2A9",
+    tagBg: "rgba(180,178,169,0.1)",
+    tagBorder: "rgba(180,178,169,0.25)",
+    tagColor: "#B4B2A9",
+    level: 10,
+    langs: ["x86 ASM", "NASM", "MASM"],
+    desc: "Mnemonics replace raw bytes. MOV, ADD, JMP. A tiny mercy — you still manage every register, every memory address, every byte.",
+    code: `MOV EAX, 1       ; set system call number
+MOV EBX, 0       ; return code zero
+INT 0x80          ; call the kernel`,
+    distance: "Human distance → shorthand for machine instructions.",
+  },
+  {
+    year: "1950s\n–60s",
+    name: "Early high-level",
+    color: "#378ADD",
+    tagBg: "rgba(55,138,221,0.1)",
+    tagBorder: "rgba(55,138,221,0.25)",
+    tagColor: "#85B7EB",
+    level: 28,
+    langs: ["FORTRAN", "COBOL", "LISP", "ALGOL"],
+    desc: "Compilers arrive. Math-like syntax replaces mnemonics. FORTRAN for science, COBOL for business. Rigid but revolutionary — finally, humans describe logic, not circuits.",
+    code: `      PROGRAM HELLO
+      INTEGER I
+      DO 10 I = 1, 5
+        PRINT *, 'ITERATION', I
+10    CONTINUE
+      END`,
+    distance: "Human distance → math notation. Readable to scientists.",
+  },
+  {
+    year: "1970s",
+    name: "Structured languages",
+    color: "#1D9E75",
+    tagBg: "rgba(29,158,117,0.1)",
+    tagBorder: "rgba(29,158,117,0.25)",
+    tagColor: "#5DCAA5",
+    level: 44,
+    langs: ["C", "Pascal", "PL/I", "Modula"],
+    desc: "Functions, loops, structured control flow. C gives birth to Unix, Linux, most of what runs the world. You still malloc() your own memory — power with responsibility.",
+    code: `int factorial(int n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}`,
+    distance: "Human distance → algebraic. Programmers can read it.",
+  },
+  {
+    year: "1980s\n–90s",
+    name: "Object-oriented",
+    color: "#7F77DD",
+    tagBg: "rgba(127,119,221,0.1)",
+    tagBorder: "rgba(127,119,221,0.25)",
+    tagColor: "#AFA9EC",
+    level: 60,
+    langs: ["C++", "Java", "Smalltalk", "Obj-C"],
+    desc: "Programs mirror the real world. Objects have identity, state, behavior. A Dog can bark(). Inheritance, polymorphism — code finally maps to how humans think about things.",
+    code: `class Animal {
+  void speak() { /* override me */ }
+}
+class Dog extends Animal {
+  void speak() { System.out.println("Woof"); }
+}`,
+    distance: "Human distance → real-world concepts encoded in code.",
+  },
+  {
+    year: "1990s\n–2000s",
+    name: "Scripting & dynamic",
+    color: "#EF9F27",
+    tagBg: "rgba(239,159,39,0.1)",
+    tagBorder: "rgba(239,159,39,0.25)",
+    tagColor: "#FAC775",
+    level: 72,
+    langs: ["Python", "Ruby", "JavaScript", "PHP"],
+    desc: "No compilation, fewer rules. Python reads almost like English prose. Duck typing, closures, REPL shells — coding becomes accessible. The web explosion begins.",
+    code: `fruits = ['mango', 'apple', 'pear']
+for fruit in fruits:
+    print(f"I love {fruit}")`,
+    distance: "Human distance → near-English. Non-specialists can learn it.",
+  },
+  {
+    year: "2000s\n–2010s",
+    name: "Declarative & DSLs",
+    color: "#4ecdc4",
+    tagBg: "rgba(78,205,196,0.1)",
+    tagBorder: "rgba(78,205,196,0.25)",
+    tagColor: "#4ecdc4",
+    level: 82,
+    langs: ["SQL", "GraphQL", "YAML", "Terraform", "HTML/CSS"],
+    desc: "Describe WHAT you want, not HOW to get it. SQL says 'give me all users over 30' — the engine figures out the algorithm. Config-as-code. Domain-specific languages everywhere.",
+    code: `SELECT name, city
+FROM users
+WHERE age > 30
+ORDER BY name ASC;`,
+    distance: "Human distance → intent, not instructions.",
+  },
+  {
+    year: "2015\n–2022",
+    name: "No-code / low-code",
+    color: "#D85A30",
+    tagBg: "rgba(216,90,48,0.1)",
+    tagBorder: "rgba(216,90,48,0.25)",
+    tagColor: "#F0997B",
+    level: 90,
+    langs: ["Bubble", "Webflow", "Zapier", "Airtable", "Notion"],
+    desc: "Drag, drop, connect. Non-programmers build production apps. The 'language' is the interface itself — visual logic, trigger-action flows. Code becomes optional.",
+    code: `[drag component onto canvas]
+[connect to Airtable field]
+[set trigger: form submit]
+  → send welcome email
+  → add to CRM`,
+    distance: "Human distance → point, click, connect. No syntax.",
+  },
+  {
+    year: "2022\n→ now",
+    name: "Vibe coding",
+    color: "#7f6cfa",
+    tagBg: "rgba(127,108,250,0.15)",
+    tagBorder: "rgba(127,108,250,0.5)",
+    tagColor: "#e8e0ff",
+    level: 99,
+    langs: ["Claude", "ChatGPT", "Copilot", "Cursor", "Replit AI"],
+    desc: "Just say what you want. The AI writes the code. You iterate by talking. The programmer never reads the implementation — only the outcome. Intent becomes software.",
+    code: `"Build me a to-do app that syncs across
+devices, looks clean, and reminds me
+at 9am every day"
+
+→ [working app appears]`,
+    distance: "Human distance → pure intent. The gap closes completely.",
+  },
+];
+
+const container = document.getElementById('eras');
+
+eras.forEach(era => {
+  const el = document.createElement('div');
+  el.className = 'era';
+  el.innerHTML = `
+    <div class="era-year">${era.year}</div>
+    <div class="era-spine">
+      <div class="era-dot" style="background:${era.color};box-shadow:0 0 8px ${era.color}44"></div>
+      <div class="era-line"></div>
+    </div>
+    <div class="era-body">
+      <div class="era-name" style="color:${era.color}">${era.name}</div>
+      <div class="era-langs">
+        ${era.langs.map(l => `<span class="lang-tag" style="background:${era.tagBg};border-color:${era.tagBorder};color:${era.tagColor}">${l}</span>`).join('')}
+      </div>
+      <div class="era-desc">${era.desc}</div>
+      <div class="era-code" style="border-left-color:${era.color}44">${era.code}</div>
+      <div class="level-track">
+        <div class="level-fill" style="width:${era.level}%;background:${era.color}"></div>
+      </div>
+      <div class="era-distance"><span>${era.distance}</span></div>
+    </div>
+  `;
+  container.appendChild(el);
+});
+</script>
+</body>
+</html>
